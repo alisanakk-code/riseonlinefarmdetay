@@ -526,192 +526,59 @@
         return true;
       }
 
-      // ========== KAYDETME (Firebase + localStorage yedek) ==========
-      function save() {
-        if (!isAdmin) return;
+      if (db && farmRef) {
+  const connectedRef = db.ref('.info/connected');
 
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          window.localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
-        } catch (_) {}
+  connectedRef.on('value', function (snap) {
+    if (snap.val() === true) {
+      isConnected = true;
+      setStatus('● Canlı • Bağlandı', '#34d399');
+    } else {
+      isConnected = false;
+      setStatus('● Bağlantı Bekleniyor', '#fbbf24');
+    }
+  }, function (err) {
+    console.error('Bağlantı durumu hatası:', err);
+    setStatus('● Bağlantı Hatası', '#ef4444');
+  });
 
-        if (farmRef && !isRemoteUpdate && isConnected) {
-          farmRef.set({
-            state: state,
-            roster: roster,
-            updatedAt: Date.now()
-          }).then(function () {
-            setStatus('● Canlı • Kayıtlı', '#34d399');
-          }).catch(function (err) {
-            console.error(err);
-            setStatus('● Yazma hatası', '#ef4444');
-          });
-        } else if (!isConnected) {
-          setStatus('● Yerel (bağlantı yok)', '#fbbf24');
-        }
-      }
+  farmRef.on('value', function (snapshot) {
+    const data = snapshot.val();
+    isRemoteUpdate = true;
 
-      // ========== FIREBASE DİNLEME ==========
-      function loadFromLocal() {
-        try {
-          const lsState = safeParse(window.localStorage.getItem(STORAGE_KEY), null);
-          const lsRoster = safeParse(window.localStorage.getItem(ROSTER_KEY), null);
-          if (lsState && Array.isArray(lsState.players)) {
-            state = {
-              players: lsState.players || [],
-              items: lsState.items || [],
-              history: lsState.history || []
-            };
-          }
-          if (Array.isArray(lsRoster)) roster = lsRoster;
-        } catch (_) {}
-        renderAll();
-      }
+    if (data && data.state) {
+      state = {
+        players: Array.isArray(data.state.players) ? data.state.players : [],
+        items: Array.isArray(data.state.items) ? data.state.items : [],
+        history: Array.isArray(data.state.history) ? data.state.history : []
+      };
+    }
+    if (data && Array.isArray(data.roster)) {
+      roster = data.roster;
+    }
 
-      if (farmRef) {
-        farmRef.on('value', function (snapshot) {
-          const data = snapshot.val();
-          isConnected = true;
+    const validIds = new Set(state.players.map(function (p) { return p.id; }));
+    selectedItemPlayerIds = new Set([...selectedItemPlayerIds].filter(function (id) {
+      return validIds.has(id);
+    }));
 
-          if (!data) {
-            setStatus('● Canlı • Hazır', '#34d399');
-            renderAll();
-            return;
-          }
+    renderAll();
+    if (isConnected) {
+      setStatus('● Canlı • Bağlandı', '#34d399');
+    }
 
-          isRemoteUpdate = true;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+    } catch (_) {}
 
-          if (data.state) {
-            state = {
-              players: Array.isArray(data.state.players) ? data.state.players : [],
-              items: Array.isArray(data.state.items) ? data.state.items : [],
-              history: Array.isArray(data.state.history) ? data.state.history : []
-            };
-          }
-          if (Array.isArray(data.roster)) {
-            roster = data.roster;
-          }
-
-          const validIds = new Set(state.players.map(function (p) { return p.id; }));
-          selectedItemPlayerIds = new Set([...selectedItemPlayerIds].filter(function (id) {
-            return validIds.has(id);
-          }));
-
-          renderAll();
-          setStatus('● Canlı • Senkron', '#34d399');
-
-          try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            window.localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
-          } catch (_) {}
-
-          setTimeout(function () { isRemoteUpdate = false; }, 100);
-        }, function (error) {
-          console.error('Firebase dinleme hatası:', error);
-          setStatus('● Bağlantı hatası', '#ef4444');
-          loadFromLocal();
-        });
-      } else {
-        setStatus('● Yerel mod', '#fbbf24');
-        loadFromLocal();
-      }
-
-      // ========== OYUNCU İŞLEMLERİ ==========
-      function addPlayerByName(rawName) {
-        const name = String(rawName || '').trim();
-        if (!name) return false;
-        const exists = state.players.some(function (p) {
-          return p.name.toLowerCase() === name.toLowerCase();
-        });
-        if (exists) return false;
-        const player = {
-          id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-          name: name,
-          balance: 0,
-          paid: 0
-        };
-        state.players.push(player);
-        selectedItemPlayerIds.add(player.id);
-        return true;
-      }
-
-      function addPlayerQuick() {
-        if (!requireAdmin()) return;
-        const inp = document.getElementById('quickPlayerName');
-        const name = inp.value.trim();
-        if (!name) {
-          alert('Lütfen bir oyuncu nicki yazın.');
-          return;
-        }
-        const added = addPlayerByName(name);
-        inp.value = '';
-        if (!added) {
-          alert('Bu oyuncu zaten aktif partide var.');
-          return;
-        }
-        save();
-        renderAll();
-      }
-
-      function removePlayer(id) {
-        if (!requireAdmin()) return;
-        const p = state.players.find(function (x) { return x.id === id; });
-        if (!p) return;
-        if (!confirm(p.name + ' adlı oyuncuyu aktif partiden çıkarmak istiyor musun?')) return;
-        state.players = state.players.filter(function (x) { return x.id !== id; });
-        selectedItemPlayerIds.delete(id);
-        save();
-        renderAll();
-      }
-
-      function markPaid(id) {
-        if (!requireAdmin()) return;
-        const p = state.players.find(function (x) { return x.id === id; });
-        if (!p || p.balance <= 0) return;
-        const amount = p.balance;
-        p.paid += amount;
-        p.balance = 0;
-        state.history.unshift({
-          id: 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          playerName: p.name,
-          amount: amount,
-          date: nowStr()
-        });
-        save();
-        renderAll();
-      }
-
-      // ========== İTEM İŞLEMLERİ ==========
-      function updateSharePreview() {
-        const priceVal = parseFloat(document.getElementById('itemPrice').value);
-        const count = selectedItemPlayerIds.size;
-        const el = document.getElementById('sharePreview');
-        if (!count) {
-          el.textContent = '';
-          return;
-        }
-        if (!isNaN(priceVal) && priceVal > 0) {
-          el.textContent = 'Kişi başı: ' + fmt(priceVal / count) + '  (' + count + ' kişi)';
-        } else {
-          el.textContent = count + ' kişi seçili (fiyat sonra girilecek)';
-        }
-      }
-
-      function addItem() {
-        if (!requireAdmin()) return;
-        const name = document.getElementById('itemName').value.trim();
-        if (!name) {
-          alert('İtem ismi yazmalısın.');
-          return;
-        }
-        if (selectedItemPlayerIds.size === 0) {
-          alert('En az 1 oyuncu seçmelisin.');
-          return;
-        }
-
-        const priceRaw = document.getElementById('itemPrice').value;
-        const price = parseFloat(priceRaw);
-        const hasPrice = !isNaN(price) && price > 0;
-
-        const item = {
-          id: 'i_'
+    setTimeout(function () { isRemoteUpdate = false; }, 100);
+  }, function (error) {
+    console.error('Firebase okuma hatası:', error);
+    setStatus('● Yetki / Kural Hatası', '#ef4444');
+    loadFromLocal();
+  });
+} else {
+  setStatus('● Yerel Mod', '#fbbf24');
+  loadFromLocal();
+}
