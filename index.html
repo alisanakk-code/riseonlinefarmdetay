@@ -820,7 +820,7 @@
       document.getElementById("btnAddToRoster").addEventListener("click", function () {
         if (!requireAdmin()) return;
         const box = document.getElementById("rosterBulkInput");
-        box.value.split(/[,
+box.value.split(/[,\n;]+/)
 ;]+/).map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (n) {
           if (!roster.some(function (r) { return r.toLowerCase() === n.toLowerCase(); })) roster.push(n);
         });
