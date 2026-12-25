@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rise Online DV Farm & Paylaşım Takip (Canlı)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-hover: #059669;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { font-size: 1.45rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .brand p { color: var(--muted); font-size: 0.88rem; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    button {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: var(--success-hover); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: var(--danger-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 10px;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .kpi-value.green { color: #34d399; }
+    .kpi-value.amber { color: #fbbf24; }
+    .kpi-value.blue { color: #60a5fa; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .form-row > input[type="text"], .form-row > input[type="number"] { flex: 1; min-width: 140px; }
+
+    .player-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      user-select: none;
+    }
+    .pill input { accent-color: var(--primary); }
+    .pill.selected { border-color: var(--primary); background: rgba(59,130,246,0.18); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-pending { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .badge-sold { background: rgba(16,185,129,0.18); color: #34d399; }
+    .badge-info { background: rgba(59,130,246,0.18); color: #60a5fa; }
+
+    .inline-price { display: flex; gap: 6px; align-items: center; }
+    .inline-price input { width: 95px; padding: 5px 8px; font-size: 0.82rem; }
+
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; }
+
+    .empty-state { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 0.9rem; }
+    .share-preview { font-size: 0.85rem; color: #34d399; margin-bottom: 10px; min-height: 20px; }
+    .status-badge { font-size: 0.78rem; padding: 0 6px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%; max-width: 520px;
+      padding: 20px;
+      max-height: 88vh; overflow-y: auto;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); gap: 8px; flex-wrap: wrap; }
+    .roster-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 260px; overflow-y: auto; }
+    .roster-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px;
+    }
+    .roster-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Rise Online DV Farm &amp; Paylaşım <span style="font-size:0.75rem; color:#34d399; font-weight:600;">CANLI</span></h1>
+        <p>Tek tıkla bakiye sıfırlama, sonradan fiyat girme ve kalıcı kadro havuzu — Arkadaşlarla ortak veri</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary" id="btnOpenRoster">Kadro Havuzu</button>
+        <span id="saveStatus" class="status-badge">● Bağlanıyor...</span>
+        <button class="btn-outline" id="btnExport">Yedek İndir</button>
+        <button class="btn-outline" id="btnImport">Yedek Yükle</button>
+        <input type="file" id="importInput" accept=".json" style="display:none;" />
+        <button class="btn-danger" id="btnReset">Tüm Verileri Sıfırla</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="main">Genel &amp; İtemler</button>
+      <button class="tab-btn" data-tab="history">Ödeme Geçmişi (<span id="historyCount">0</span>)</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Toplam Satış</div>
+        <div class="kpi-value blue" id="kpiTotalSales">0,00 M</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Güncel Alacak</div>
+        <div class="kpi-value amber" id="kpiTotalBalance">0,00 M</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Toplam Ödenen</div>
+        <div class="kpi-value green" id="kpiTotalPaid">0,00 M</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Fiyat Bekleyen</div>
+        <div class="kpi-value" id="kpiPendingCount">0 item</div>
+      </div>
+    </div>
+
+    <div id="tab-main">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Yeni Düşen İtem Ekle</div>
+          </div>
+          <div class="form-row">
+            <input type="text" id="itemName" placeholder="İtem ismi (örn. Gold Bar, Silah)" />
+            <input type="number" id="itemPrice" step="0.01" min="0" placeholder="Fiyat (M) - Boş = Fiyat Bekliyor" />
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <span style="font-size:0.82rem; color:var(--muted);">Bu İteme Katılanlar (her itemde sıfırdan seçilir):</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-outline btn-sm" id="btnCopyLastItemParty">Son İtemi Kopyala</button>
+              <button class="btn-outline btn-sm" id="btnSelectAll">Tümünü Seç</button>
+              <button class="btn-outline btn-sm" id="btnClearSelection">Temizle</button>
+            </div>
+          </div>
+          <div class="player-pills" id="itemPlayerPills"></div>
+          <div class="share-preview" id="sharePreview"></div>
+          <button class="btn-primary" style="width:100%; justify-content:center;" id="btnAddItem">+ İtem Ekle</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Aktif Partiye Oyuncu Ekle</div>
+            <button class="btn-outline btn-sm" id="btnOpenRosterFromParty">Havuzdan Seç</button>
+          </div>
+          <div class="form-row">
+            <input type="text" id="quickPlayerName" placeholder="Oyuncu nicki yaz..." />
+            <button class="btn-success" id="btnAddPlayerQuick">Ekle</button>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
+            Sık oynadığın arkadaşlarını <strong>Kadro Havuzu</strong>'na bir kez kaydet. Her farm başında <strong>Tüm Verileri Sıfırla</strong> desen bile havuzun silinmez.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Parti Bakiyeleri</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Oyuncu / Nick</th>
+                <th class="num">Güncel Alacak</th>
+                <th class="num">Toplam Alınan</th>
+                <th class="num" style="width:200px;">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="playersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Düşen İtemler</div>
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">Tümü</button>
+            <button class="filter-btn" data-filter="pending">Fiyat Bekliyor</button>
+            <button class="filter-btn" data-filter="sold">Satıldı</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih</th>
+                <th>İtem</th>
+                <th>Katılanlar</th>
+                <th>Durum / Fiyat</th>
+                <th class="num">Kişi Başı</th>
+                <th class="num">Sil</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-history" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Ödeme Geçmişi</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih / Saat</th>
+                <th>Oyuncu / Nick</th>
+                <th class="num">Ödenen Tutar</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="rosterModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem;">Kadro Havuzu (Oyuncu Veritabanı)</h3>
+        <button class="btn-outline btn-sm" id="btnCloseRoster">Kapat</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
+        İsimleri tek tek veya virgül / alt alta yapıştırarak kaydet. Bu liste sıfırlamalarda korunur.
+      </p>
+      <div class="form-row">
+        <textarea id="rosterBulkInput" rows="2" style="width:100%;" placeholder="Örn: Player1, Player2, Player3 veya alt alta yaz"></textarea>
+      </div>
+      <button class="btn-primary btn-sm" id="btnAddToRoster">+ Havuza Kaydet</button>
+
+      <div class="roster-list" id="rosterList"></div>
+
+      <div class="modal-footer">
+        <button class="btn-danger btn-sm" id="btnClearRoster">Havuzu Tamamen Temizle</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-outline btn-sm" id="btnCancelRoster">Vazgeç</button>
+          <button class="btn-success btn-sm" id="btnAddSelectedRoster">Seçilenleri Partiye Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+  <script>
+    (function () {
+      // ========== FIREBASE AYARLARI ==========
+      const firebaseConfig = {
+        apiKey: "AIzaSyBU54sn_GRlATPlnJBU25itqFihxMzfMYE",
+        authDomain: "risefarm-95a2a.firebaseapp.com",
+        databaseURL: "https://risefarm-95a2a-default-rtdb.firebaseio.com",
+        projectId: "risefarm-95a2a",
+        storageBucket: "risefarm-95a2a.firebasestorage.app",
+        messagingSenderId: "567616673579",
+        appId: "1:567616673579:web:4b392e0002edd048a3d76e",
+        measurementId: "G-1GDXM5B9LP"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.database();
+      const farmRef = db.ref('farmData');   // Tüm veri buraya yazılır
+
+      // ========== UYGULAMA DEĞİŞKENLERİ ==========
+      const STORAGE_KEY = 'rise_dv_farm_state_calisan_v2';
+      const ROSTER_KEY = 'rise_dv_farm_roster_calisan_v2';
+
+      let state = { players: [], items: [], history: [] };
+      let roster = [];
+      let currentFilter = 'all';
+      let selectedItemPlayerIds = new Set();
+      let isRemoteUpdate = false;   // Sonsuz döngüyü engellemek için
+      let isConnected = false;
+
+      function safeParse(raw, fallback) {
+        if (!raw) return fallback;
+        try { return JSON.parse(raw); } catch (_) { return fallback; }
+      }
+
+      function fmt(n) {
+        const num = Number(n || 0);
+        return num.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' M';
+      }
+
+      function nowStr() {
+        return new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
+      }
+
+      function setStatus(text, color) {
+        const el = document.getElementById('saveStatus');
+        if (!el) return;
+        el.textContent = text;
+        el.style.color = color || '#34d399';
+      }
+
+      // ========== KAYDETME (Firebase + localStorage yedek) ==========
+      function save() {
+        // localStorage yedek
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          window.localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+        } catch (_) {}
+
+        // Firebase'e yaz (sadece kullanıcı işlemi ise)
+        if (!isRemoteUpdate && isConnected) {
+          farmRef.set({
+            state: state,
+            roster: roster,
+            updatedAt: Date.now()
+          }).then(function () {
+            setStatus('● Canlı • Kayıtlı', '#34d399');
+          }).catch(function (err) {
+            console.error(err);
+            setStatus('● Yazma hatası', '#ef4444');
+          });
+        } else if (!isConnected) {
+          setStatus('● Yerel (bağlantı yok)', '#fbbf24');
+        }
+      }
+
+      // ========== FIREBASE DİNLEME ==========
+      farmRef.on('value', function (snapshot) {
+        const data = snapshot.val();
+        if (!data) {
+          // İlk kez açılıyor, boş veri yaz
+          isConnected = true;
+          setStatus('● Canlı • Hazır', '#34d399');
+          return;
+        }
+
+        isRemoteUpdate = true;
+        isConnected = true;
+
+        if (data.state) {
+          state = {
+            players: Array.isArray(data.state.players) ? data.state.players : [],
+            items: Array.isArray(data.state.items) ? data.state.items : [],
+            history: Array.isArray(data.state.history) ? data.state.history : []
+          };
+        }
+        if (Array.isArray(data.roster)) {
+          roster = data.roster;
+        }
+
+        // Seçili pill'leri güncel oyunculara göre temizle
+        const validIds = new Set(state.players.map(function (p) { return p.id; }));
+        selectedItemPlayerIds = new Set([...selectedItemPlayerIds].filter(function (id) {
+          return validIds.has(id);
+        }));
+
+        renderAll();
+        setStatus('● Canlı • Senkron', '#34d399');
+
+        // localStorage'ı da güncelle
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          window.localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+        } catch (_) {}
+
+        setTimeout(function () { isRemoteUpdate = false; }, 100);
+      }, function (error) {
+        console.error('Firebase dinleme hatası:', error);
+        setStatus('● Bağlantı hatası', '#ef4444');
+        // Bağlantı yoksa localStorage'dan yükle
+        loadFromLocal();
+      });
+
+      function loadFromLocal() {
+        try {
+          const lsState = safeParse(window.localStorage.getItem(STORAGE_KEY), null);
+          const lsRoster = safeParse(window.localStorage.getItem(ROSTER_KEY), null);
+          if (lsState && Array.isArray(lsState.players)) {
+            state = {
+              players: lsState.players || [],
+              items: lsState.items || [],
+              history: lsState.history || []
+            };
+          }
+          if (Array.isArray(lsRoster)) roster = lsRoster;
+        } catch (_) {}
+        renderAll();
+      }
+
+      // ========== OYUNCU İŞLEMLERİ ==========
+      function addPlayerByName(rawName) {
+        const name = String(rawName || '').trim();
+        if (!name) return false;
+        const exists = state.players.some(function (p) {
+          return p.name.toLowerCase() === name.toLowerCase();
+        });
+        if (exists) return false;
+        const player = {
+          id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          name: name,
+          balance: 0,
+          paid: 0
+        };
+        state.players.push(player);
+        selectedItemPlayerIds.add(player.id);
+        return true;
+      }
+
+      function addPlayerQuick() {
+        const inp = document.getElementById('quickPlayerName');
+        const name = inp.value.trim();
+        if (!name) {
+          alert('Lütfen bir oyuncu nicki yazın.');
+          return;
+        }
+        const added = addPlayerByName(name);
+        inp.value = '';
+        if (!added) {
+          alert('Bu oyuncu zaten aktif partide var.');
+          return;
+        }
+        save();
+        renderAll();
+      }
+
+      function removePlayer(id) {
+        const p = state.players.find(function (x) { return x.id === id; });
+        if (!p) return;
+        if (!confirm(p.name + ' adlı oyuncuyu aktif partiden çıkarmak istiyor musun?')) return;
+        state.players = state.players.filter(function (x) { return x.id !== id; });
+        selectedItemPlayerIds.delete(id);
+        save();
+        renderAll();
+      }
+
+      function markPaid(id) {
+        const p = state.players.find(function (x) { return x.id === id; });
+        if (!p || p.balance <= 0) return;
+        const amount = p.balance;
+        p.paid += amount;
+        p.balance = 0;
+        state.history.unshift({
+          id: 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          playerName: p.name,
+          amount: amount,
+          date: nowStr()
+        });
+        save();
+        renderAll();
+      }
+
+      // ========== İTEM İŞLEMLERİ ==========
+      function updateSharePreview() {
+        const priceVal = parseFloat(document.getElementById('itemPrice').value);
+        const count = selectedItemPlayerIds.size;
+        const el = document.getElementById('sharePreview');
+        if (!count) {
+          el.textContent = '';
+          return;
+        }
+        if (!isNaN(priceVal) && priceVal > 0) {
+          el.textContent = 'Kişi başı: ' + fmt(priceVal / count) + '  (' + count + ' kişi)';
+        } else {
+          el.textContent = count + ' kişi seçili (fiyat sonra girilecek)';
+        }
+      }
+
+      function addItem() {
+        const name = document.getElementById('itemName').value.trim();
+        if (!name) {
+          alert('İtem ismi yazmalısın.');
+          return;
+        }
+        if (selectedItemPlayerIds.size === 0) {
+          alert('En az 1 oyuncu seçmelisin.');
+          return;
+        }
+
+        const priceRaw = document.getElementById('itemPrice').value;
+        const price = parseFloat(priceRaw);
+        const hasPrice = !isNaN(price) && price > 0;
+
+        const item = {
+          id: 'i_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: name,
+          price: hasPrice ? price : 0,
+          status: hasPrice ? 'sold' : 'pending',
+          playerIds: Array.from(selectedItemPlayerIds),
+          date: nowStr()
+        };
+
+        if (hasPrice) {
+          const share = price / item.playerIds.length;
+          item.playerIds.forEach(function (pid) {
+            const p = state.players.find(function (x) { return x.id === pid; });
+            if (p) p.balance += share;
+          });
+        }
+
+        state.items.unshift(item);
+        document.getElementById('itemName').value = '';
+        document.getElementById('itemPrice').value = '';
+        // Seçimi koruyoruz, istersen temizleyebilirsin
+        save();
+        renderAll();
+      }
+
+      function setPendingItemPrice(itemId, inputEl) {
+        const item = state.items.find(function (x) { return x.id === itemId; });
+        if (!item || item.status !== 'pending') return;
+        const price = parseFloat(inputEl.value);
+        if (isNaN(price) || price <= 0) {
+          alert('Geçerli bir fiyat girin.');
+          return;
+        }
+        item.price = price;
+        item.status = 'sold';
+        const targets = item.playerIds.filter(function (pid) {
+          return state.players.some(function (p) { return p.id === pid; });
+        });
+        if (targets.length > 0) {
+          const share = price / targets.length;
+          targets.forEach(function (pid) {
+            const p = state.players.find(function (x) { return x.id === pid; });
+            if (p) p.balance += share;
+          });
+        }
+        save();
+        renderAll();
+      }
+
+      function deleteItem(itemId) {
+        const item = state.items.find(function (x) { return x.id === itemId; });
+        if (!item) return;
+
+        if (item.status === 'sold') {
+          const ok = confirm(
+            '"' + item.name + '" satılmış bir item (' + fmt(item.price) + ').\n\n' +
+            'Silinirken dağıtılan pay oyuncuların güncel bakiyesinden düşülsün mü?\n' +
+            '(Tamam = Düş ve Sil, İptal = Vazgeç)'
+          );
+          if (!ok) return;
+          const targets = item.playerIds.filter(function (pid) {
+            return state.players.some(function (p) { return p.id === pid; });
+          });
+          if (targets.length > 0) {
+            const share = item.price / targets.length;
+            targets.forEach(function (pid) {
+              const p = state.players.find(function (x) { return x.id === pid; });
+              if (p) p.balance = Math.max(0, p.balance - share);
+            });
+          }
+        } else {
+          if (!confirm('"' + item.name + '" silinsin mi?')) return;
+        }
+
+        state.items = state.items.filter(function (x) { return x.id !== itemId; });
+        save();
+        renderAll();
+      }
+
+      function editPendingItemParty(itemId) {
+        const item = state.items.find(function (x) { return x.id === itemId; });
+        if (!item || item.status === 'sold') return;
+        const currentNames = item.playerIds.map(function (pid) {
+          const p = state.players.find(function (x) { return x.id === pid; });
+          return p ? p.name : '';
+        }).filter(Boolean).join(', ');
+        const availNames = state.players.map(function (p) { return p.name; }).join(', ');
+        const ans = prompt(
+          '"' + item.name + '" itemine katılanları virgülle yazın:\nMevcut partidekiler: ' + availNames,
+          currentNames
+        );
+        if (ans === null) return;
+        const requested = ans.split(/[,;]+/).map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+        const matchedIds = state.players
+          .filter(function (p) { return requested.includes(p.name.toLowerCase()); })
+          .map(function (p) { return p.id; });
+        if (!matchedIds.length) {
+          alert('Geçerli en az 1 oyuncu nicki girmelisiniz.');
+          return;
+        }
+        item.playerIds = matchedIds;
+        save();
+        renderAll();
+      }
+
+      function resetSession() {
+        if (!confirm('Aktif parti, tüm itemler ve ödeme geçmişi silinecek.\n(Kadro Havuzundaki kayıtlı isimlerin korunacak.)\n\nDevam edilsin mi?')) return;
+        state = { players: [], items: [], history: [] };
+        selectedItemPlayerIds.clear();
+        save();
+        renderAll();
+      }
+
+      // ========== YEDEK ==========
+      function exportData() {
+        const blob = new Blob([JSON.stringify({ state: state, roster: roster }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'rise_online_dv_farm_yedek.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function importData(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          const parsed = safeParse(reader.result, null);
+          if (!parsed || !parsed.state) {
+            alert('Geçersiz yedek dosyası.');
+            return;
+          }
+          state = {
+            players: Array.isArray(parsed.state.players) ? parsed.state.players : [],
+            items: Array.isArray(parsed.state.items) ? parsed.state.items : [],
+            history: Array.isArray(parsed.state.history) ? parsed.state.history : []
+          };
+          roster = Array.isArray(parsed.roster) ? parsed.roster : roster;
+          selectedItemPlayerIds = new Set();
+          save();
+          renderAll();
+          alert('Yedek başarıyla yüklendi ve canlıya aktarıldı.');
+        };
+        reader.readAsText(file);
+      }
+
+      // ========== KADRO HAVUZU ==========
+      function openRosterModal() {
+        document.getElementById('rosterModal').classList.add('open');
+        renderRoster();
+      }
+
+      function closeRosterModal() {
+        document.getElementById('rosterModal').classList.remove('open');
+      }
+
+      function addToRoster() {
+        const box = document.getElementById('rosterBulkInput');
+        const names = box.value.split(/[,\n;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+        names.forEach(function (n) {
+          const exists = roster.some(function (r) { return r.toLowerCase() === n.toLowerCase(); });
+          if (!exists) roster.push(n);
+        });
+        box.value = '';
+        save();
+        renderRoster();
+      }
+
+      function clearRoster() {
+        if (!confirm('Kadro Havuzundaki TÜM isimler silinecek. Emin misin?')) return;
+        roster = [];
+        save();
+        renderRoster();
+      }
+
+      function addSelectedRosterToParty() {
+        const checks = document.querySelectorAll('.roster-check:checked');
+        checks.forEach(function (ch) {
+          addPlayerByName(ch.value);
+        });
+        save();
+        renderAll();
+        closeRosterModal();
+      }
+
+      // ========== RENDER ==========
+      function renderRoster() {
+        const list = document.getElementById('rosterList');
+        list.innerHTML = '';
+        if (!roster.length) {
+          list.innerHTML = '<div class="empty-state">Havuzda henüz kayıtlı oyuncu yok. Yukarıya nickleri yazıp ekleyin.</div>';
+          return;
+        }
+        roster.forEach(function (name) {
+          const inParty = state.players.some(function (p) { return p.name.toLowerCase() === name.toLowerCase(); });
+          const row = document.createElement('div');
+          row.className = 'roster-item';
+
+          const label = document.createElement('label');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'roster-check';
+          cb.value = name;
+          cb.disabled = inParty;
+          cb.checked = !inParty;
+
+          const span = document.createElement('span');
+          span.textContent = name;
+
+          label.appendChild(cb);
+          label.appendChild(span);
+
+          if (inParty) {
+            const badge = document.createElement('span');
+            badge.className = 'badge badge-info';
+            badge.textContent = 'Partide';
+            label.appendChild(badge);
+          }
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'btn-outline btn-sm';
+          delBtn.textContent = 'Sil';
+          delBtn.addEventListener('click', function () {
+            roster = roster.filter(function (r) { return r !== name; });
+            save();
+            renderRoster();
+          });
+
+          row.appendChild(label);
+          row.appendChild(delBtn);
+          list.appendChild(row);
+        });
+      }
+
+      function renderKPIs() {
+        const totalSales = state.items
+          .filter(function (i) { return i.status === 'sold'; })
+          .reduce(function (s, i) { return s + Number(i.price || 0); }, 0);
+        const totalBal = state.players.reduce(function (s, p) { return s + Number(p.balance || 0); }, 0);
+        const totalPaid = state.players.reduce(function (s, p) { return s + Number(p.paid || 0); }, 0);
+        const pendingCount = state.items.filter(function (i) { return i.status === 'pending'; }).length;
+
+        document.getElementById('kpiTotalSales').textContent = fmt(totalSales);
+        document.getElementById('kpiTotalBalance').textContent = fmt(totalBal);
+        document.getElementById('kpiTotalPaid').textContent = fmt(totalPaid);
+        document.getElementById('kpiPendingCount').textContent = pendingCount + ' item';
+        document.getElementById('historyCount').textContent = String(state.history.length);
+      }
+
+      function renderItemPills() {
+        const wrap = document.getElementById('itemPlayerPills');
+        wrap.innerHTML = '';
+        if (!state.players.length) {
+          const msg = document.createElement('span');
+          msg.style.color = 'var(--muted)';
+          msg.style.fontSize = '0.85rem';
+          msg.textContent = 'Önce partiye oyuncu ekleyin veya Kadro Havuzundan seçin.';
+          wrap.appendChild(msg);
+          return;
+        }
+        state.players.forEach(function (p) {
+          const isSelected = selectedItemPlayerIds.has(p.id);
+          const pill = document.createElement('label');
+          pill.className = 'pill' + (isSelected ? ' selected' : '');
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = isSelected;
+          cb.addEventListener('change', function () {
+            if (cb.checked) selectedItemPlayerIds.add(p.id);
+            else selectedItemPlayerIds.delete(p.id);
+            renderItemPills();
+            updateSharePreview();
+          });
+
+          pill.appendChild(cb);
+          pill.appendChild(document.createTextNode(' ' + p.name));
+          wrap.appendChild(pill);
+        });
+      }
+
+      function renderPlayers() {
+        const body = document.getElementById('playersTableBody');
+        body.innerHTML = '';
+        if (!state.players.length) {
+          body.innerHTML = '<tr><td colspan="4" class="empty-state">Aktif partide oyuncu yok.</td></tr>';
+          return;
+        }
+        state.players.forEach(function (p) {
+          const tr = document.createElement('tr');
+
+          const tdName = document.createElement('td');
+          const strong = document.createElement('strong');
+          strong.textContent = p.name;
+          tdName.appendChild(strong);
+
+          const tdBal = document.createElement('td');
+          tdBal.className = 'num';
+          tdBal.style.color = p.balance > 0 ? '#fbbf24' : 'var(--muted)';
+          tdBal.style.fontWeight = '700';
+          tdBal.textContent = fmt(p.balance);
+
+          const tdPaid = document.createElement('td');
+          tdPaid.className = 'num';
+          tdPaid.style.color = '#34d399';
+          tdPaid.textContent = fmt(p.paid);
+
+          const tdAct = document.createElement('td');
+          tdAct.className = 'num';
+
+          const paidBtn = document.createElement('button');
+          paidBtn.className = 'btn-success btn-sm';
+          paidBtn.textContent = 'Ödendi';
+          paidBtn.disabled = p.balance <= 0;
+          paidBtn.addEventListener('click', function () { markPaid(p.id); });
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'btn-outline btn-sm';
+          delBtn.style.marginLeft = '6px';
+          delBtn.textContent = 'Sil';
+          delBtn.addEventListener('click', function () { removePlayer(p.id); });
+
+          tdAct.appendChild(paidBtn);
+          tdAct.appendChild(delBtn);
+
+          tr.appendChild(tdName);
+          tr.appendChild(tdBal);
+          tr.appendChild(tdPaid);
+          tr.appendChild(tdAct);
+          body.appendChild(tr);
+        });
+      }
+
+      function renderItems() {
+        const body = document.getElementById('itemsTableBody');
+        body.innerHTML = '';
+        const filtered = state.items.filter(function (i) {
+          return currentFilter === 'all' || i.status === currentFilter;
+        });
+        if (!filtered.length) {
+          body.innerHTML = '<tr><td colspan="6" class="empty-state">Bu görünümde kayıtlı item yok.</td></tr>';
+          return;
+        }
+        filtered.forEach(function (item) {
+          const tr = document.createElement('tr');
+
+          const tdDate = document.createElement('td');
+          tdDate.style.color = 'var(--muted)';
+          tdDate.style.fontSize = '0.8rem';
+          tdDate.textContent = item.date;
+
+          const tdName = document.createElement('td');
+          const strong = document.createElement('strong');
+          strong.textContent = item.name;
+          tdName.appendChild(strong);
+
+          const tdPlayers = document.createElement('td');
+          tdPlayers.style.fontSize = '0.82rem';
+          tdPlayers.style.color = 'var(--muted)';
+          const namesText = item.playerIds.map(function (pid) {
+            const p = state.players.find(function (x) { return x.id === pid; });
+            return p ? p.name : 'Silinmiş';
+          }).join(', ');
+          tdPlayers.appendChild(document.createTextNode(namesText || '—'));
+          if (item.status === 'pending') {
+            const editBtn = document.createElement('button');
+            editBtn.className = 'btn-outline btn-sm';
+            editBtn.style.marginLeft = '6px';
+            editBtn.textContent = 'Parti';
+            editBtn.addEventListener('click', function () { editPendingItemParty(item.id); });
+            tdPlayers.appendChild(editBtn);
+          }
+
+          const tdStatus = document.createElement('td');
+          if (item.status === 'pending') {
+            const wrap = document.createElement('div');
+            wrap.className = 'inline-price';
+
+            const badge = document.createElement('span');
+            badge.className = 'badge badge-pending';
+            badge.textContent = 'Fiyat Bekliyor';
+
+            const inp = document.createElement('input');
+            inp.type = 'number';
+            inp.step = '0.01';
+            inp.min = '0';
+            inp.placeholder = 'M';
+
+            const btn = document.createElement('button');
+            btn.className = 'btn-success btn-sm';
+            btn.textContent = 'Paylaştır';
+            btn.addEventListener('click', function () { setPendingItemPrice(item.id, inp); });
+
+            wrap.appendChild(badge);
+            wrap.appendChild(inp);
+            wrap.appendChild(btn);
+            tdStatus.appendChild(wrap);
+          } else {
+            const badge = document.createElement('span');
+            badge.className = 'badge badge-sold';
+            badge.textContent = 'Satıldı';
+            const priceText = document.createElement('strong');
+            priceText.style.marginLeft = '6px';
+            priceText.textContent = fmt(item.price);
+            tdStatus.appendChild(badge);
+            tdStatus.appendChild(priceText);
+          }
+
+          const tdShare = document.createElement('td');
+          tdShare.className = 'num';
+          tdShare.textContent = item.status === 'sold' ? fmt(item.price / (item.playerIds.length || 1)) : '—';
+
+          const tdDel = document.createElement('td');
+          tdDel.className = 'num';
+          const delBtn = document.createElement('button');
+          delBtn.className = 'btn-outline btn-sm';
+          delBtn.textContent = 'Sil';
+          delBtn.addEventListener('click', function () { deleteItem(item.id); });
+          tdDel.appendChild(delBtn);
+
+          tr.appendChild(tdDate);
+          tr.appendChild(tdName);
+          tr.appendChild(tdPlayers);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdShare);
+          tr.appendChild(tdDel);
+          body.appendChild(tr);
+        });
+      }
+
+      function renderHistory() {
+        const body = document.getElementById('historyTableBody');
+        body.innerHTML = '';
+        if (!state.history.length) {
+          body.innerHTML = '<tr><td colspan="3" class="empty-state">Henüz tamamlanmış ödeme kaydı yok.</td></tr>';
+          return;
+        }
+        state.history.forEach(function (h) {
+          const tr = document.createElement('tr');
+          const tdDate = document.createElement('td');
+          tdDate.style.color = 'var(--muted)';
+          tdDate.style.fontSize = '0.82rem';
+          tdDate.textContent = h.date;
+
+          const tdName = document.createElement('td');
+          const strong = document.createElement('strong');
+          strong.textContent = h.playerName;
+          tdName.appendChild(strong);
+
+          const tdAmt = document.createElement('td');
+          tdAmt.className = 'num';
+          tdAmt.style.color = '#34d399';
+          tdAmt.style.fontWeight = '700';
+          tdAmt.textContent = fmt(h.amount);
+
+          tr.appendChild(tdDate);
+          tr.appendChild(tdName);
+          tr.appendChild(tdAmt);
+          body.appendChild(tr);
+        });
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderItemPills();
+        updateSharePreview();
+        renderPlayers();
+        renderItems();
+        renderHistory();
+      }
+
+      // ========== EVENT BINDINGS ==========
+      document.getElementById('btnOpenRoster').addEventListener('click', openRosterModal);
+      document.getElementById('btnOpenRosterFromParty').addEventListener('click', openRosterModal);
+      document.getElementById('btnCloseRoster').addEventListener('click', closeRosterModal);
+      document.getElementById('btnCancelRoster').addEventListener('click', closeRosterModal);
+      document.getElementById('btnAddToRoster').addEventListener('click', addToRoster);
+      document.getElementById('btnClearRoster').addEventListener('click', clearRoster);
+      document.getElementById('btnAddSelectedRoster').addEventListener('click', addSelectedRosterToParty);
+      document.getElementById('btnAddPlayerQuick').addEventListener('click', addPlayerQuick);
+      document.getElementById('quickPlayerName').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') addPlayerQuick();
+      });
+      document.getElementById('btnAddItem').addEventListener('click', addItem);
+      document.getElementById('itemPrice').addEventListener('input', updateSharePreview);
+      document.getElementById('btnCopyLastItemParty').addEventListener('click', function () {
+        const last = state.items[0];
+        if (!last || !Array.isArray(last.playerIds) || !last.playerIds.length) {
+          alert('Kopyalanacak önceki bir item partisi yok.');
+          return;
+        }
+        const validIds = last.playerIds.filter(function (pid) {
+          return state.players.some(function (p) { return p.id === pid; });
+        });
+        selectedItemPlayerIds = new Set(validIds);
+        renderItemPills();
+        updateSharePreview();
+      });
+      document.getElementById('btnSelectAll').addEventListener('click', function () {
+        selectedItemPlayerIds = new Set(state.players.map(function (p) { return p.id; }));
+        renderItemPills();
+        updateSharePreview();
+      });
+      document.getElementById('btnClearSelection').addEventListener('click', function () {
+        selectedItemPlayerIds.clear();
+        renderItemPills();
+        updateSharePreview();
+      });
+      document.getElementById('btnExport').addEventListener('click', exportData);
+      document.getElementById('btnImport').addEventListener('click', function () {
+        document.getElementById('importInput').click();
+      });
+      document.getElementById('importInput').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        importData(file);
+        e.target.value = '';
+      });
+      document.getElementById('btnReset').addEventListener('click', resetSession);
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const tab = btn.getAttribute('data-tab');
+          document.getElementById('tab-main').style.display = tab === 'main' ? 'block' : 'none';
+          document.getElementById('tab-history').style.display = tab === 'history' ? 'block' : 'none';
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        });
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderItems();
+        });
+      });
+
+      // Başlangıç
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
