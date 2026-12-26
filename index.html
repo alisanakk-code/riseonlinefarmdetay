@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reincarnation Farm — Canlı Takip</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #140f1d;
+      --surface: #211830;
+      --surface-2: #2d2142;
+      --border: #483569;
+      --text: #fbf4ff;
+      --muted: #cbb9e3;
+      --primary: #fb7185;
+      --primary-hover: #f43f5e;
+      --primary-soft: rgba(251, 113, 133, 0.16);
+      --success: #2dd4bf;
+      --success-hover: #14b8a6;
+      --success-soft: rgba(45, 212, 191, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --danger: #fb7185;
+      --danger-hover: #f43f5e;
+      --radius: 18px;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(251, 113, 133, 0.18), transparent 36%),
+        radial-gradient(circle at 90% 8%, rgba(251, 191, 36, 0.14), transparent 35%),
+        radial-gradient(circle at 50% 100%, rgba(139, 92, 246, 0.18), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 24px 20px 40px;
+    }
+    .container { max-width: 1220px; margin: 0 auto; }
+
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+      margin-bottom: 24px; padding: 20px 26px;
+      background:
+        radial-gradient(circle at 0% 50%, rgba(251, 191, 36, 0.12), transparent 42%),
+        radial-gradient(circle at 100% 0%, rgba(251, 113, 133, 0.12), transparent 40%),
+        linear-gradient(135deg, rgba(43, 30, 64, 0.96), rgba(24, 17, 38, 0.98));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 22px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: visible;
+      z-index: 40;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.55), rgba(251, 113, 133, 0.45), transparent);
+      pointer-events: none;
+    }
+    .brand h1 {
+      font-family: "Cinzel", Georgia, serif; font-size: 1.85rem; font-weight: 800; letter-spacing: 0.04em;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px; line-height: 1.15;
+      background: linear-gradient(135deg, #fef08a 0%, #fb7185 55%, #c084fc 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .live-pill {
+      font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      color: #5eead4; background: rgba(45, 212, 191, 0.14); border: 1px solid rgba(94, 234, 212, 0.34);
+      padding: 3px 10px; border-radius: 999px; -webkit-text-fill-color: #5eead4;
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.16);
+    }
+    .brand p { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+    .header-actions_legacy_disabled { display: none; }
+      padding: 7px 9px;
+      background: rgba(16, 11, 26, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+    }
+    .header-actions .status-badge {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(45, 33, 66, 0.85);
+      border-color: rgba(255, 255, 255, 0.09);
+      font-size: 0.78rem;
+    }
+
+    button {
+      font-family: inherit; font-size: 0.86rem; font-weight: 600; border: none; border-radius: 11px;
+      padding: 8px 14px; cursor: pointer; transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:active { transform: translateY(1px); }
+    .btn-primary { background: linear-gradient(135deg, #f43f5e, #fb923c); color: #fff; box-shadow: 0 4px 14px rgba(244, 63, 94, 0.28); }
+    .btn-primary:hover { background: linear-gradient(135deg, #e11d48, #f97316); }
+    .btn-success { background: linear-gradient(135deg, #0d9488, #2dd4bf); color: #0b1918; }
+    .btn-success:hover { background: linear-gradient(135deg, #0f766e, #14b8a6); color: #fff; }
+    .btn-danger { background: linear-gradient(135deg, #be123c, #fb7185); color: #fff; }
+    .btn-outline { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #3b2b57; border-color: #7c5eb5; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+    button:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
+
+    .tabs { display: inline-flex; gap: 6px; margin-bottom: 20px; padding: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 15px; }
+    .tab-btn { background: transparent; color: var(--muted); border: none; padding: 8px 18px; border-radius: 11px; }
+    .tab-btn.active { background: linear-gradient(135deg, #fbbf24, #fb7185); color: #191124; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .kpi-card {
+      background: linear-gradient(180deg, #271c3a 0%, #1d142c 100%);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-value { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
+    .kpi-value.green { color: #5eead4; }
+    .kpi-value.amber { color: #fde68a; }
+    .kpi-value.blue { color: #fda4af; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; margin-bottom: 20px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: #fde68a; }
+
+    input, select, textarea { font-family: inherit; font-size: 0.88rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.16); }
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .form-row > input[type="text"], .form-row > input[type="number"] { flex: 1; min-width: 140px; }
+
+    .player-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); padding: 6px 13px; border-radius: 999px; cursor: pointer; font-size: 0.84rem; }
+    .pill.selected { border-color: var(--amber); background: var(--amber-soft); color: #fde68a; font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(251, 191, 36, 0.10); }
+    th { color: var(--muted); font-weight: 700; font-size: 0.74rem; text-transform: uppercase; background: var(--surface-2); }
+    th:first-child { border-top-left-radius: 10px; }
+    th:last-child { border-top-right-radius: 10px; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(251, 113, 133, 0.05); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-pending { background: var(--amber-soft); color: #fde68a; }
+    .badge-sold { background: var(--success-soft); color: #5eead4; }
+    .badge-info { background: var(--primary-soft); color: #fda4af; }
+
+    .inline-price { display: flex; gap: 6px; align-items: center; }
+    .inline-price input { width: 95px; padding: 6px 8px; font-size: 0.82rem; }
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); padding: 6px 13px; font-size: 0.8rem; border-radius: 999px; }
+    .filter-btn.active { background: var(--amber); color: #191124; border-color: var(--amber); }
+
+    .empty-state { text-align: center; color: var(--muted); padding: 32px 12px; font-size: 0.9rem; }
+    .share-preview { font-size: 0.85rem; font-weight: 600; color: #5eead4; margin-bottom: 10px; min-height: 20px; }
+    .status-badge { font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+    .viewer-banner { background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 191, 36, 0.28); color: #fde68a; padding: 12px 16px; border-radius: 12px; font-size: 0.86rem; margin-bottom: 18px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(11, 7, 19, 0.74); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(251, 191, 36, 0.12), transparent 45%),
+        radial-gradient(circle at 100% 0%, rgba(251, 113, 133, 0.12), transparent 42%),
+        linear-gradient(180deg, #271b3d 0%, #191127 100%);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      padding: 22px 24px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.16);
+    }
+    .modal-header h3 {
+      color: #fde68a;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(251, 191, 36, 0.16);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #memberLoginModal .modal,
+    #memberMgmtModal .modal {
+      max-width: 560px;
+    }
+    #memberLoginModal .filter-btn.active {
+      background: linear-gradient(135deg, #fbbf24, #fb7185);
+      color: #191124;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    #memberMgmtModal .roster-item,
+    #memberLoginModal .roster-item {
+      background: rgba(16, 11, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    #memberMgmtModal .form-row {
+      background: rgba(16, 11, 26, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .roster-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; max-height: 260px; overflow-y: auto; }
+    .roster-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg); border: 1px solid var(--border); padding: 9px 12px; border-radius: 10px; }
+    .roster-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+    .item-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; flex-shrink: 0; background: var(--bg); }
+    .item-cell { display: flex; align-items: center; gap: 10px; }
+    .img-preview-box { display: none; align-items: center; gap: 10px; margin-bottom: 12px; background: var(--bg); border: 1px dashed var(--border); padding: 8px 12px; border-radius: 12px; }
+    .img-preview-box.open { display: flex; }
+    .img-preview-box img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
+    .lightbox-backdrop { position: fixed; inset: 0; background: rgba(11, 7, 19, 0.88); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 200; }
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-backdrop img { max-width: 92vw; max-height: 88vh; border-radius: 14px; border: 2px solid var(--primary); }
+    .qty-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--amber-soft); color: #fde68a; font-size: 0.75rem; font-weight: 700; margin-left: 6px; }
+    .tax-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 4px 10px; font-size: 0.8rem; color: var(--muted); }
+    .tax-pill input { width: 64px; padding: 4px 6px; font-size: 0.82rem; background: var(--surface-2); }
+    .action-btns { display: inline-flex; gap: 5px; justify-content: flex-end; flex-wrap: wrap; }
+
+  
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .ro-emblem {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.24), rgba(251, 113, 133, 0.18) 55%, rgba(139, 92, 246, 0.26));
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(251, 191, 36, 0.14), inset 0 0 14px rgba(253, 230, 138, 0.2);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .ro-emblem svg { width: 34px; height: 34px; filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.35)); }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-top: 2px;
+    }
+
+  
+    .member-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.12), rgba(139, 92, 246, 0.14));
+      border: 1px solid rgba(94, 234, 212, 0.30); border-radius: 14px; padding: 12px 16px; margin-bottom: 18px;
+      font-size: 0.88rem;
+    }
+    .member-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+      background: rgba(45, 212, 191, 0.18); color: #5eead4; font-weight: 700; font-size: 0.78rem;
+    }
+    .member-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .member-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .member-card-title { font-weight: 700; color: #fde68a; display: flex; justify-content: space-between; align-items: center; }
+    .member-card-meta { font-size: 0.8rem; color: var(--muted); }
+    .form-col { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .form-col label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+  
+    .header-actions {
+      display: flex; flex-wrap: nowrap; gap: 7px; align-items: center;
+      padding: 6px 10px;
+      background: rgba(16, 11, 26, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      position: relative;
+    }
+    .header-actions button {
+      white-space: nowrap;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+    .header-actions .status-badge {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(45, 33, 66, 0.88);
+      border-color: rgba(255, 255, 255, 0.09);
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+    .more-menu-wrap { position: relative; }
+    .more-menu-panel {
+      display: none;
+      position: fixed;
+      min-width: 248px;
+      background: linear-gradient(180deg, #271b3d 0%, #1c132c 100%);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      z-index: 999;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .more-menu-panel.open { display: flex; }
+    .more-menu-panel button {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      box-shadow: none;
+    }
+    .more-menu-panel button:hover {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.38);
+      color: #fef08a;
+    }
+    .more-menu-panel button.btn-success {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(94, 234, 212, 0.32);
+      color: #5eead4;
+    }
+    .more-menu-panel button.btn-success:hover {
+      background: rgba(45, 212, 191, 0.24);
+      color: #99f6e4;
+    }
+    .more-menu-panel button.btn-danger {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.35);
+      color: #fda4af;
+      margin-top: 4px;
+    }
+    .more-menu-panel button.btn-danger:hover {
+      background: rgba(244, 63, 94, 0.28);
+      color: #fff;
+    }
+    .more-menu-panel .status-badge {
+      width: 100%;
+      justify-content: space-between;
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      margin-top: 4px;
+      border-radius: 10px;
+      background: rgba(15, 10, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+    }
+    @media (max-width: 1060px) {
+      header { flex-wrap: wrap; }
+      .header-actions { flex-wrap: wrap; width: 100%; justify-content: flex-start; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="ro-emblem" title="Rise Online World">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="roGold" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="50%" stop-color="#FB7185"/>
+                <stop offset="100%" stop-color="#C084FC"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 4L38 11.5V26.5C38 35.4 32.1 41.8 24 44.5C15.9 41.8 10 35.4 10 26.5V11.5L24 4Z" stroke="url(#roGold)" stroke-width="2.4" fill="rgba(20,15,29,0.55)"/>
+            <path d="M24 10L27.2 19.2L36 22.5L27.2 25.8L24 35L20.8 25.8L12 22.5L20.8 19.2L24 10Z" fill="url(#roGold)"/>
+            <circle cx="24" cy="22.5" r="3" fill="#140f1d"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Reincarnation Farm <span class="live-pill">● CANLI</span></h1>
+          <div class="brand-tag">Rise Online World</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="authStatus" class="status-badge" style="color:var(--muted);">İzleyici Modu</span>
+        <button class="btn-primary btn-sm" id="btnAdminLogin">Yönetici Girişi</button>
+        <button class="btn-outline btn-sm" id="btnAdminLogout" style="display:none;">Çıkış Yap</button>
+        <button class="btn-outline btn-sm" id="btnMemberLogout" style="display:none;">Üye Çıkışı</button>
+        <button class="btn-success btn-sm" id="btnMemberLoginHeader">Üye Girişi</button>
+        <button class="btn-success btn-sm" id="btnCopyReport">Rapor Kopyala</button>
+        <div class="more-menu-wrap">
+          <button type="button" class="btn-outline btn-sm" id="btnMoreActions" aria-expanded="false">Diğer ▾</button>
+          <div class="more-menu-panel" id="moreActionsPanel">
+            <button type="button" class="btn-success btn-sm" id="btnMemberLogin">Üye Girişi (PIN)</button>
+            <button type="button" class="btn-outline btn-sm super-admin-only" id="btnOpenMemberMgmt">Üye Yönetimi <span id="mgmtPendingBadge" class="qty-badge" style="display:none;">0</span></button>
+            <button type="button" class="btn-primary btn-sm admin-only" id="btnOpenRoster">Kadro Havuzu</button>
+            <button type="button" class="btn-outline btn-sm admin-only" id="btnOpenItemPool">İtem Havuzu</button>
+            <button type="button" class="btn-outline btn-sm" id="btnExport">Yedek İndir</button>
+            <button type="button" class="btn-outline btn-sm admin-only" id="btnImport">Yedek Yükle</button>
+            <input type="file" id="importInput" accept=".json" style="display:none;" />
+            <span id="saveStatus" class="status-badge" style="color:#fbbf24;">● Bağlanıyor...</span>
+            <button type="button" class="btn-danger btn-sm admin-only" id="btnReset">Tüm Verileri Sıfırla</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="viewerBanner" class="viewer-banner">
+      Şu an <strong>izleyici modundasınız</strong>. Tüm verileri canlı olarak görebilirsiniz; düzenleme yapmak için <strong>Yönetici Girişi</strong> butonundan şifre girilmelidir.
+    </div>
+
+    <div id="memberModeBar" class="member-bar" style="display:none;">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="member-badge" id="activeMemberBadge">Üye: —</span>
+        <span id="memberBoardHint" style="color:var(--muted);">Kendi kişisel farm tablonuzdasınız. Ana ekrandaki yönetici ürünleri değişmez.</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-outline btn-sm" id="btnSwitchToAdminBoard">Yönetici Tablosuna Bak</button>
+        <button type="button" class="btn-success btn-sm" id="btnSwitchToMyBoard">Kendi Tabloma Dön</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="main">Genel &amp; İtemler</button>
+      <button class="tab-btn" data-tab="history">Ödeme Geçmişi (<span id="historyCount">0</span>)</button>
+      <button class="tab-btn" data-tab="members">Üye Tabloları (<span id="memberBoardsCount">0</span>)</button>
+    </div>
+
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Toplam Satış</div>
+        <div class="kpi-value blue" id="kpiTotalSales">0,00 M</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Güncel Alacak</div>
+        <div class="kpi-value amber" id="kpiTotalBalance">0,00 M</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Toplam Ödenen</div>
+        <div class="kpi-value green" id="kpiTotalPaid">0,00 M</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Fiyat Bekleyen</div>
+        <div class="kpi-value" id="kpiPendingCount">0 item</div>
+      </div>
+    </div>
+
+    <div id="tab-main">
+      <div class="grid-2 admin-only">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Yeni Düşen İtem Ekle</div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <select id="itemPoolSelect" style="min-width:190px; padding:6px 10px; font-size:0.84rem;">
+                <option value="">İtem Havuzundan Seç...</option>
+              </select>
+              <button type="button" class="btn-outline btn-sm" id="btnSaveCurrentToPool">Havuza Kaydet</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <input type="text" id="itemName" placeholder="İtem ismi (örn. Gold Bar, Scroll)" />
+            <input type="number" id="itemQty" step="1" min="1" value="1" style="max-width:85px;" title="Adet (örn. çoklu scroll)" placeholder="Adet" />
+            <select id="itemPriceMode" style="max-width:130px; display:none;" title="Fiyat giriş şekli">
+              <option value="unit">Birim Fiyat (x Adet)</option>
+              <option value="total">Toplam Fiyat</option>
+            </select>
+            <input type="number" id="itemPrice" step="0.01" min="0" placeholder="Birim Fiyat (M)" />
+          </div>
+          <div class="form-row" style="align-items:center;">
+            <span class="tax-pill">
+              <span>Komisyon/Vergi %</span>
+              <input type="number" id="itemTaxRate" step="0.1" min="0" max="99" value="0" />
+            </span>
+            <span id="netPricePreview" style="font-size:0.8rem; color:var(--muted);">Net tutar: —</span>
+          </div>
+          <div class="form-row" style="align-items:center;">
+            <input type="text" id="itemImageUrl" placeholder="Resim URL (opsiyonel) veya dosya seç..." />
+            <label class="btn-outline btn-sm" for="itemImageFile" style="cursor:pointer;">Resim Seç</label>
+            <input type="file" id="itemImageFile" accept="image/*" style="display:none;" />
+            <button type="button" class="btn-outline btn-sm" id="btnClearItemImage">Temizle</button>
+          </div>
+          <div class="img-preview-box" id="itemImagePreviewBox">
+            <img id="itemImagePreview" alt="Önizleme" />
+            <span id="itemImageMeta" style="font-size:0.8rem; color:var(--muted);">Resim hazır</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <span style="font-size:0.82rem; color:var(--muted);">Bu İteme Katılanlar (her itemde sıfırdan seçilir):</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-outline btn-sm" id="btnCopyLastItemParty">Son İtemi Kopyala</button>
+              <button class="btn-outline btn-sm" id="btnSelectAll">Tümünü Seç</button>
+              <button class="btn-outline btn-sm" id="btnClearSelection">Temizle</button>
+            </div>
+          </div>
+          <div class="player-pills" id="itemPlayerPills"></div>
+          <div class="share-preview" id="sharePreview"></div>
+          <button class="btn-primary" style="width:100%; justify-content:center;" id="btnAddItem">+ İtem Ekle</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Aktif Partiye Oyuncu Ekle</div>
+            <button class="btn-outline btn-sm" id="btnOpenRosterFromParty">Havuzdan Seç</button>
+          </div>
+          <div class="form-row">
+            <input type="text" id="quickPlayerName" placeholder="Oyuncu nicki yaz..." />
+            <button class="btn-success" id="btnAddPlayerQuick">Ekle</button>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
+            Sık oynadığın arkadaşlarını <strong>Kadro Havuzu</strong>'na bir kez kaydet. Her farm başında <strong>Tüm Verileri Sıfırla</strong> desen bile havuzun silinmez.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Parti Bakiyeleri</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Oyuncu / Nick</th>
+                <th class="num">Güncel Alacak</th>
+                <th class="num">Toplam Alınan</th>
+                <th class="num admin-only" style="width:200px;">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="playersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Düşen İtemler</div>
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">Tümü</button>
+            <button class="filter-btn" data-filter="pending">Fiyat Bekliyor</button>
+            <button class="filter-btn" data-filter="sold">Satıldı</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih</th>
+                <th>İtem</th>
+                <th>Katılanlar</th>
+                <th>Durum / Fiyat</th>
+                <th class="num">Kişi Başı</th>
+                <th class="num admin-only">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-history" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Ödeme Geçmişi</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih / Saat</th>
+                <th>Oyuncu / Nick</th>
+                <th class="num">Ödenen Tutar</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="tab-members" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Üye Farm Tabloları</div>
+          <span style="font-size:0.82rem; color:var(--muted);">Kullanıcı adı &amp; PIN ile giriş yapan arkadaşların kendi tabloları</span>
+        </div>
+        <div id="memberBoardsGrid" class="member-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="rosterModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem;">Kadro Havuzu (Oyuncu Veritabanı)</h3>
+        <button class="btn-outline btn-sm" id="btnCloseRoster">Kapat</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
+        İsimleri tek tek veya virgül / alt alta yapıştırarak kaydet. Bu liste sıfırlamalarda korunur.
+      </p>
+      <div class="form-row">
+        <textarea id="rosterBulkInput" rows="2" style="width:100%;" placeholder="Örn: Player1, Player2, Player3 veya alt alta yaz"></textarea>
+      </div>
+      <button class="btn-primary btn-sm" id="btnAddToRoster">+ Havuza Kaydet</button>
+
+      <div class="roster-list" id="rosterList"></div>
+
+      <div class="modal-footer">
+        <button class="btn-danger btn-sm" id="btnClearRoster">Havuzu Tamamen Temizle</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-outline btn-sm" id="btnCancelRoster">Vazgeç</button>
+          <button class="btn-success btn-sm" id="btnAddSelectedRoster">Seçilenleri Partiye Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="itemPoolModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem;">İtem Havuzu (Hazır İtem Veritabanı)</h3>
+        <button class="btn-outline btn-sm" id="btnCloseItemPool">Kapat</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
+        Sık düşen itemleri adı, varsayılan fiyatı ve görseliyle kaydet. Sıfırlamalarda silinmez.
+      </p>
+      <div class="form-row">
+        <input type="text" id="poolItemName" placeholder="İtem adı (örn. Iron Bow, Gold Bar)" />
+        <input type="number" id="poolItemPrice" step="0.01" min="0" placeholder="Varsayılan Fiyat (M)" />
+      </div>
+      <div class="form-row" style="align-items:center;">
+        <input type="text" id="poolItemImgUrl" placeholder="Resim URL veya dosya seç..." />
+        <label class="btn-outline btn-sm" for="poolItemImgFile" style="cursor:pointer;">Resim Seç</label>
+        <input type="file" id="poolItemImgFile" accept="image/*" style="display:none;" />
+      </div>
+      <button type="button" class="btn-primary btn-sm" id="btnAddToItemPool">+ İtem Havuzuna Ekle</button>
+      <div class="roster-list" id="itemPoolList"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-danger btn-sm" id="btnClearItemPool">Havuzu Temizle</button>
+        <button type="button" class="btn-outline btn-sm" id="btnCancelItemPool">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="editItemModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem;">İtem Düzenle &amp; Bakiyeleri Güncelle</h3>
+        <button type="button" class="btn-outline btn-sm" id="btnCloseEditItem">Kapat</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+        Değişiklikler önce bu itemin eski bakiye etkisini geri alır, sonra yeni adet, fiyat, vergi ve katılımcılara göre yeniden dağıtır.
+      </p>
+      <div class="form-row">
+        <input type="text" id="editItemName" placeholder="İtem ismi" />
+        <input type="number" id="editItemQty" step="1" min="1" style="max-width:95px;" placeholder="Adet" />
+      </div>
+      <div class="form-row">
+        <select id="editItemStatus" style="min-width:130px;">
+          <option value="pending">Fiyat Bekliyor</option>
+          <option value="sold">Satıldı</option>
+        </select>
+        <select id="editItemPriceMode" style="max-width:125px;">
+          <option value="total">Toplam Fiyat</option>
+          <option value="unit">Birim Fiyat</option>
+        </select>
+        <input type="number" id="editItemPrice" step="0.01" min="0" placeholder="Fiyat (M)" />
+        <input type="number" id="editItemTax" step="0.1" min="0" max="99" style="max-width:95px;" placeholder="Vergi %" />
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">Katılanlar:</div>
+      <div class="player-pills" id="editItemPlayerPills"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline btn-sm" id="btnCancelEditItem">Vazgeç</button>
+        <button type="button" class="btn-success btn-sm" id="btnSaveEditItem">Kaydet &amp; Yeniden Paylaştır</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="memberLoginModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem;" id="memberModalTitle">Üye Girişi (Kullanıcı Adı &amp; PIN)</h3>
+        <button type="button" class="btn-outline btn-sm" id="btnCloseMemberLogin">Kapat</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:12px;">
+        <button type="button" class="filter-btn active" id="modeMemberLogin">Giriş Yap</button>
+        <button type="button" class="filter-btn" id="modeMemberRegister">Üyelik Başvurusu</button>
+      </div>
+      <p id="memberModalDesc" style="font-size:0.83rem; color:var(--muted); margin-bottom:12px;">
+        Onaylanmış hesabınızla giriş yapın. Hesabınız yoksa <strong>Üyelik Başvurusu</strong> sekmesinden talep gönderebilirsiniz.
+      </p>
+      <div class="form-col">
+        <label for="memberLoginUser">Kullanıcı Adı / Nick</label>
+        <input type="text" id="memberLoginUser" placeholder="örn. iros, metin_ci" autocomplete="username" />
+      </div>
+      <div class="form-col">
+        <label for="memberLoginPin">PIN (4–8 hane)</label>
+        <input type="password" id="memberLoginPin" inputmode="numeric" maxlength="8" placeholder="örn. 1234" autocomplete="current-password" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline btn-sm" id="btnCancelMemberLogin">Vazgeç</button>
+        <button type="button" class="btn-success btn-sm" id="btnSubmitMemberLogin">Giriş Yap</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="memberMgmtModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem;">Üye Hesapları Yönetimi</h3>
+        <button type="button" class="btn-outline btn-sm" id="btnCloseMemberMgmt">Kapat</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
+        Bekleyen üyelik başvurularını onaylayabilir veya doğrudan kullanıcı adı &amp; PIN tanımlayabilirsiniz.
+      </p>
+      <div style="font-size:0.82rem; font-weight:700; color:#fde68a; margin-bottom:6px;">Onay Bekleyen Başvurular (<span id="pendingReqCount">0</span>)</div>
+      <div class="roster-list" id="memberRequestsList" style="margin-bottom:14px;"></div>
+      <div style="font-size:0.82rem; font-weight:700; color:#fde68a; margin-bottom:6px;">Manuel Hesap Ekle / Güncelle</div>
+      <div class="form-row" style="align-items:center;">
+        <input type="text" id="newMemberUser" placeholder="Kullanıcı adı (örn. ahmet)" />
+        <input type="password" id="newMemberPin" inputmode="numeric" maxlength="8" style="max-width:130px;" placeholder="PIN (4-8 hane)" />
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.78rem;color:var(--muted);cursor:pointer;">
+          <input type="checkbox" id="newMemberSeedTemplate" checked />
+          <span>Havuz şablonu</span>
+        </label>
+        <button type="button" class="btn-primary btn-sm" id="btnCreateMemberAccount">+ Kaydet</button>
+      </div>
+      <div class="roster-list" id="memberMgmtList"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline btn-sm" id="btnCancelMemberMgmt">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox-backdrop" id="imgLightbox">
+    <img id="lightboxImg" alt="İtem Görseli" />
+  </div>
+
+  <script>
+    (function () {
+      const ADMIN_PASS_HASH = "466b2df6019b376bf87ac9001ce54524948424cc165bff98ecfb984e0eb6d140";
+      const ADMIN_SESSION_KEY = "rise_dv_farm_admin_unlocked_v1";
+      async function sha256Hex(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+        }
+        return "";
+      }
+      const DB_ROOT = "https://risefarm-95a2a-default-rtdb.firebaseio.com";
+      const DB_URL = DB_ROOT + "/farmData.json";
+      const MEMBERS_AUTH_URL = DB_ROOT + "/memberAuth.json";
+      const MEMBER_REQUESTS_URL = DB_ROOT + "/memberRequests.json";
+      const MEMBER_BOARDS_URL = DB_ROOT + "/memberBoards.json";
+      const STORAGE_KEY = "rise_dv_farm_state_calisan_v2";
+      const ROSTER_KEY = "rise_dv_farm_roster_calisan_v2";
+      const ITEM_POOL_KEY = "rise_dv_farm_item_pool_v1";
+      const MEMBER_SESSION_KEY = "rise_dv_farm_member_session_v1";
+
+      let state = { players: [], items: [], history: [] };
+      let roster = [];
+      let itemPool = [];
+      let currentFilter = "all";
+      let selectedItemPlayerIds = new Set();
+      let isAdmin = false;
+      let activeMember = null; // { key, username }
+      let viewingMemberKey = null; // null = admin/main board, string = viewing a member board
+      let memberAuthMap = {}; // key -> { username, pinHash, createdAt }
+      let memberRequestsMap = {}; // key -> { username, pinHash, requestedAt }
+      let memberBoardsMap = {}; // key -> { state, roster, itemPool, updatedAt }
+      let adminMainState = { players: [], items: [], history: [] };
+      let adminMainRoster = [];
+      let adminMainItemPool = [];
+      let lastRemoteStamp = "";
+      let streamSource = null;
+      let fallbackTimer = null;
+      let streamDebounce = null;
+
+      try { isAdmin = window.sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (_) {}
+      try {
+        const ms = safeParse(window.sessionStorage.getItem(MEMBER_SESSION_KEY), null);
+        if (ms && ms.key && ms.username) activeMember = { key: ms.key, username: ms.username };
+      } catch (_) {}
+
+      function safeParse(raw, fallback) {
+        if (!raw) return fallback;
+        try { return JSON.parse(raw); } catch (_) { return fallback; }
+      }
+
+      function fmt(n) {
+        return Number(n || 0).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " M";
+      }
+
+      function nowStr() {
+        return new Date().toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" });
+      }
+
+      function setStatus(text, color) {
+        const el = document.getElementById("saveStatus");
+        if (!el) return;
+        el.textContent = text;
+        el.style.color = color || "#34d399";
+      }
+
+      function normalizeMemberKey(raw) {
+        return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_").replace(/^_+|_+$/g, "");
+      }
+
+      function canEditCurrentBoard() {
+        if (isAdmin && !viewingMemberKey) return true;
+        if (activeMember && viewingMemberKey === activeMember.key) return true;
+        return false;
+      }
+
+      function requireAdmin() {
+        if (!isAdmin) {
+          alert("Bu işlem için önce Yönetici Girişi yapmalısınız.");
+          return false;
+        }
+        return true;
+      }
+
+      function requireBoardEditor() {
+        if (canEditCurrentBoard()) return true;
+        if (viewingMemberKey) {
+          alert("Bu üye tablosunu düzenlemek için kendi hesabınızla giriş yapmalısınız.");
+        } else {
+          alert("Düzenleme için Yönetici Girişi veya kendi Üye Hesabınızla (PIN) giriş yapmalısınız.");
+        }
+        return false;
+      }
+
+      function saveLocal() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          window.localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+          window.localStorage.setItem(ITEM_POOL_KEY, JSON.stringify(itemPool));
+        } catch (_) {}
+      }
+
+      function loadLocal() {
+        const lsState = safeParse(window.localStorage.getItem(STORAGE_KEY), null);
+        const lsRoster = safeParse(window.localStorage.getItem(ROSTER_KEY), null);
+        const lsPool = safeParse(window.localStorage.getItem(ITEM_POOL_KEY), null);
+        if (lsState && Array.isArray(lsState.players)) {
+          state = {
+            players: lsState.players || [],
+            items: lsState.items || [],
+            history: lsState.history || []
+          };
+        }
+        if (Array.isArray(lsRoster)) roster = lsRoster;
+        if (Array.isArray(lsPool)) itemPool = lsPool;
+      }
+
+      async function saveMemberAuthRemote() {
+        if (!isAdmin) return;
+        const res = await fetch(MEMBERS_AUTH_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(memberAuthMap)
+        });
+        if (!res.ok) throw new Error("Auth HTTP " + res.status);
+      }
+
+      async function saveRemote() {
+        const isMemberBoard = Boolean(viewingMemberKey);
+        if (!isMemberBoard) {
+          adminMainState = {
+            players: state.players || [],
+            items: state.items || [],
+            history: state.history || []
+          };
+          adminMainRoster = roster.slice();
+          adminMainItemPool = itemPool.slice();
+          saveLocal();
+        }
+        if (!canEditCurrentBoard()) return;
+        setStatus("● Kaydediliyor...", "#fbbf24");
+        try {
+          const payload = {
+            state: state,
+            roster: roster,
+            itemPool: itemPool,
+            updatedAt: Date.now()
+          };
+          if (isMemberBoard && activeMember && viewingMemberKey === activeMember.key) {
+            payload.owner = activeMember.username;
+            const url = DB_ROOT + "/memberBoards/" + encodeURIComponent(activeMember.key) + ".json";
+            const res = await fetch(url, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            memberBoardsMap[activeMember.key] = payload;
+            renderMemberBoardsTab();
+          } else {
+            const res = await fetch(DB_URL, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            lastRemoteStamp = JSON.stringify(payload.state) + "|" + JSON.stringify(payload.roster) + "|" + JSON.stringify(payload.itemPool);
+          }
+          setStatus("● Canlı • Anlık", "#34d399");
+        } catch (err) {
+          console.error(err);
+          setStatus("● Kayıt Hatası", "#ef4444");
+        }
+      }
+
+      function syncBoardViewFromSources() {
+        let nextState, nextRoster, nextPool;
+        if (viewingMemberKey && memberBoardsMap[viewingMemberKey]) {
+          const mb = memberBoardsMap[viewingMemberKey];
+          nextState = {
+            players: Array.isArray(mb.state && mb.state.players) ? mb.state.players : [],
+            items: Array.isArray(mb.state && mb.state.items) ? mb.state.items : [],
+            history: Array.isArray(mb.state && mb.state.history) ? mb.state.history : []
+          };
+          nextRoster = Array.isArray(mb.roster) ? mb.roster : [];
+          nextPool = Array.isArray(mb.itemPool) ? mb.itemPool : [];
+        } else {
+          nextState = adminMainState;
+          nextRoster = adminMainRoster;
+          nextPool = adminMainItemPool;
+        }
+        state = nextState;
+        roster = nextRoster;
+        itemPool = nextPool;
+        const validIds = new Set(state.players.map(function (p) { return p.id; }));
+        selectedItemPlayerIds = new Set([...selectedItemPlayerIds].filter(function (id) { return validIds.has(id); }));
+        renderAll();
+        renderMemberBoardsTab();
+      }
+
+      async function loadRemote() {
+        try {
+          const [mainRes, boardsRes, authRes, reqRes] = await Promise.all([
+            fetch(DB_URL + "?t=" + Date.now(), { cache: "no-store" }),
+            fetch(MEMBER_BOARDS_URL + "?t=" + Date.now(), { cache: "no-store" }),
+            fetch(MEMBERS_AUTH_URL + "?t=" + Date.now(), { cache: "no-store" }),
+            fetch(MEMBER_REQUESTS_URL + "?t=" + Date.now(), { cache: "no-store" })
+          ]);
+          if (!mainRes.ok) throw new Error("HTTP " + mainRes.status);
+          const json = await mainRes.json();
+          if (boardsRes.ok) {
+            const bJson = await boardsRes.json();
+            memberBoardsMap = (bJson && typeof bJson === "object") ? bJson : {};
+          }
+          if (authRes.ok) {
+            const aJson = await authRes.json();
+            memberAuthMap = (aJson && typeof aJson === "object") ? aJson : {};
+          }
+          if (reqRes.ok) {
+            const rJson = await reqRes.json();
+            memberRequestsMap = (rJson && typeof rJson === "object") ? rJson : {};
+          }
+          updatePendingBadge();
+          if (json) {
+            const nextMainState = {
+              players: Array.isArray(json.state && json.state.players) ? json.state.players : [],
+              items: Array.isArray(json.state && json.state.items) ? json.state.items : [],
+              history: Array.isArray(json.state && json.state.history) ? json.state.history : []
+            };
+            const nextMainRoster = Array.isArray(json.roster) ? json.roster : [];
+            const nextMainPool = Array.isArray(json.itemPool) ? json.itemPool : adminMainItemPool;
+            const stamp = JSON.stringify(nextMainState) + "|" + JSON.stringify(nextMainRoster) + "|" + JSON.stringify(nextMainPool) + "|" + JSON.stringify(memberBoardsMap);
+            if (stamp !== lastRemoteStamp) {
+              adminMainState = nextMainState;
+              adminMainRoster = nextMainRoster;
+              adminMainItemPool = nextMainPool;
+              lastRemoteStamp = stamp;
+              if (!viewingMemberKey) {
+                state = adminMainState;
+                roster = adminMainRoster;
+                itemPool = adminMainItemPool;
+                saveLocal();
+              }
+              syncBoardViewFromSources();
+            }
+          }
+          setStatus(streamSource && streamSource.readyState === 1 ? "● Canlı • Anlık" : "● Canlı • Bağlandı", "#34d399");
+        } catch (err) {
+          console.error(err);
+          setStatus("● Bağlantı Hatası", "#ef4444");
+        }
+      }
+
+      function startFallbackPolling() {
+        if (fallbackTimer) return;
+        fallbackTimer = setInterval(loadRemote, 3000);
+      }
+
+      function stopFallbackPolling() {
+        if (!fallbackTimer) return;
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+
+      function startRealtimeStream() {
+        loadRemote();
+        startFallbackPolling();
+        if (typeof window.EventSource === "undefined") return;
+        try {
+          if (streamSource) streamSource.close();
+          streamSource = new EventSource(DB_URL);
+          const scheduleSync = function () {
+            clearTimeout(streamDebounce);
+            streamDebounce = setTimeout(loadRemote, 150);
+          };
+          streamSource.addEventListener("put", scheduleSync);
+          streamSource.addEventListener("patch", scheduleSync);
+          streamSource.onopen = function () {
+            setStatus("● Canlı • Anlık", "#34d399");
+          };
+          streamSource.onerror = function () {
+            startFallbackPolling();
+          };
+        } catch (_) {
+          startFallbackPolling();
+        }
+      }
+
+      function applyAuthUI() {
+        const canEdit = canEditCurrentBoard();
+        document.getElementById("btnAdminLogin").style.display = isAdmin ? "none" : "inline-flex";
+        document.getElementById("btnAdminLogout").style.display = isAdmin ? "inline-flex" : "none";
+        document.getElementById("btnMemberLogin").style.display = activeMember ? "none" : "inline-flex";
+        var hdrMemBtn = document.getElementById("btnMemberLoginHeader");
+        if (hdrMemBtn) hdrMemBtn.style.display = activeMember ? "none" : "inline-flex";
+        document.getElementById("btnMemberLogout").style.display = activeMember ? "inline-flex" : "none";
+
+        const authEl = document.getElementById("authStatus");
+        if (isAdmin && !viewingMemberKey) {
+          authEl.textContent = "● Yönetici Modu";
+          authEl.style.color = "#34d399";
+        } else if (activeMember && viewingMemberKey === activeMember.key) {
+          authEl.textContent = "● Üye: " + activeMember.username;
+          authEl.style.color = "#5eead4";
+        } else if (viewingMemberKey) {
+          const ownerName = (memberBoardsMap[viewingMemberKey] && memberBoardsMap[viewingMemberKey].owner) || viewingMemberKey;
+          authEl.textContent = "İzleyici (" + ownerName + " Tablosu)";
+          authEl.style.color = "#fde68a";
+        } else {
+          authEl.textContent = "İzleyici Modu";
+          authEl.style.color = "var(--muted)";
+        }
+
+        const bar = document.getElementById("memberModeBar");
+        if (activeMember || viewingMemberKey) {
+          bar.style.display = "flex";
+          const ownerLabel = viewingMemberKey
+            ? ((memberBoardsMap[viewingMemberKey] && memberBoardsMap[viewingMemberKey].owner) || viewingMemberKey)
+            : "Yönetici Ana Tablosu";
+          document.getElementById("activeMemberBadge").textContent = activeMember
+            ? ("Üye: " + activeMember.username + (viewingMemberKey === activeMember.key ? " (Kendi Tablon)" : " (İzleme)"))
+            : ("Tablo: " + ownerLabel);
+          document.getElementById("btnSwitchToMyBoard").style.display = activeMember ? "inline-flex" : "none";
+          document.getElementById("btnSwitchToAdminBoard").style.display = viewingMemberKey ? "inline-flex" : "none";
+        } else {
+          bar.style.display = "none";
+        }
+
+        document.getElementById("viewerBanner").style.display = canEdit ? "none" : "block";
+        document.querySelectorAll(".admin-only").forEach(function (el) {
+          el.style.display = canEdit ? "" : "none";
+        });
+        document.querySelectorAll(".super-admin-only").forEach(function (el) {
+          el.style.display = isAdmin ? "" : "none";
+        });
+        renderAll();
+        renderMemberBoardsTab();
+      }
+
+      function renderMemberBoardsTab() {
+        const grid = document.getElementById("memberBoardsGrid");
+        const countEl = document.getElementById("memberBoardsCount");
+        if (!grid) return;
+        const keys = Object.keys(memberBoardsMap || {});
+        if (countEl) countEl.textContent = String(keys.length);
+        grid.innerHTML = "";
+        if (!keys.length) {
+          grid.innerHTML = '<div class="empty-state">Henüz üye tablosu oluşturulmamış. Yönetici Girişi ile üye hesabı açıp PIN verebilirsiniz.</div>';
+          return;
+        }
+        keys.forEach(function (k) {
+          const board = memberBoardsMap[k] || {};
+          const items = (board.state && board.state.items) || [];
+          const players = (board.state && board.state.players) || [];
+          const soldTotal = items.filter(function (i) { return i.status === "sold"; })
+            .reduce(function (s, i) { return s + getNetPrice(i.price, i.taxRate); }, 0);
+          const card = document.createElement("div");
+          card.className = "member-card";
+          card.innerHTML =
+            '<div class="member-card-title"><span>' + (board.owner || k) + '</span><span class="badge badge-info">' + items.length + ' item</span></div>' +
+            '<div class="member-card-meta">Oyuncu: ' + players.length + ' • Net Satış: ' + fmt(soldTotal) + '</div>';
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = (activeMember && activeMember.key === k) ? "btn-success btn-sm" : "btn-outline btn-sm";
+          btn.textContent = (activeMember && activeMember.key === k) ? "Kendi Tabloma Git" : "Tabloyu Aç";
+          btn.addEventListener("click", function () {
+            viewingMemberKey = k;
+            syncBoardViewFromSources();
+            applyAuthUI();
+            document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+            document.querySelector('.tab-btn[data-tab="main"]').classList.add("active");
+            document.getElementById("tab-main").style.display = "block";
+            document.getElementById("tab-history").style.display = "none";
+            document.getElementById("tab-members").style.display = "none";
+          });
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+      }
+
+      function addPlayerByName(rawName) {
+        const name = String(rawName || "").trim();
+        if (!name || state.players.some(function (p) { return p.name.toLowerCase() === name.toLowerCase(); })) return false;
+        const player = { id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), name: name, balance: 0, paid: 0 };
+        state.players.push(player);
+        selectedItemPlayerIds.add(player.id);
+        return true;
+      }
+
+      function renderKPIs() {
+        const totalSales = state.items.filter(function (i) { return i.status === "sold"; })
+          .reduce(function (s, i) { return s + getNetPrice(i.price, i.taxRate); }, 0);
+        const totalBal = state.players.reduce(function (s, p) { return s + Number(p.balance || 0); }, 0);
+        const totalPaid = state.players.reduce(function (s, p) { return s + Number(p.paid || 0); }, 0);
+        const pendingCount = state.items.filter(function (i) { return i.status === "pending"; }).length;
+
+        document.getElementById("kpiTotalSales").textContent = fmt(totalSales);
+        document.getElementById("kpiTotalBalance").textContent = fmt(totalBal);
+        document.getElementById("kpiTotalPaid").textContent = fmt(totalPaid);
+        document.getElementById("kpiPendingCount").textContent = pendingCount + " item";
+        document.getElementById("historyCount").textContent = String(state.history.length);
+      }
+
+      function getTaxRate(val) {
+        const n = parseFloat(val);
+        if (isNaN(n) || n < 0) return 0;
+        return Math.min(99, n);
+      }
+
+      function getNetPrice(price, taxRate) {
+        const p = Number(price || 0);
+        const t = getTaxRate(taxRate);
+        return Math.max(0, p * (1 - t / 100));
+      }
+
+      function applyItemBalance(item, sign) {
+        if (!item || item.status !== "sold") return;
+        const net = getNetPrice(item.price, item.taxRate);
+        if (net <= 0) return;
+        const targets = (item.playerIds || []).filter(function (pid) {
+          return state.players.some(function (p) { return p.id === pid; });
+        });
+        if (!targets.length) return;
+        const share = (net / targets.length) * sign;
+        targets.forEach(function (pid) {
+          const p = state.players.find(function (x) { return x.id === pid; });
+          if (p) p.balance = Math.max(0, Number(p.balance || 0) + share);
+        });
+      }
+
+      function isScrollItemName(name) {
+        const s = String(name || "").trim().toLowerCase();
+        return s.endsWith("scroll") || s.endsWith("scrool");
+      }
+
+      function computeTotalPrice(rawVal, qty, mode) {
+        const v = parseFloat(rawVal);
+        if (isNaN(v) || v <= 0) return 0;
+        const q = Math.max(1, parseInt(qty || "1", 10) || 1);
+        return mode === "unit" ? (v * q) : v;
+      }
+
+      function updateSharePreview() {
+        const itemNameVal = document.getElementById("itemName").value;
+        const isScroll = isScrollItemName(itemNameVal);
+        const modeSel = document.getElementById("itemPriceMode");
+        if (isScroll) {
+          modeSel.style.display = "";
+        } else {
+          modeSel.style.display = "none";
+          modeSel.value = "total";
+        }
+        const mode = isScroll ? modeSel.value : "total";
+        const priceInp = document.getElementById("itemPrice");
+        priceInp.placeholder = mode === "unit" ? "Birim Fiyat (M)" : "Toplam Fiyat (M)";
+        const qtyVal = Math.max(1, parseInt(document.getElementById("itemQty").value || "1", 10) || 1);
+        const rawVal = parseFloat(priceInp.value);
+        const totalPrice = computeTotalPrice(rawVal, qtyVal, mode);
+        const taxRate = getTaxRate(document.getElementById("itemTaxRate").value);
+        const count = selectedItemPlayerIds.size;
+        const el = document.getElementById("sharePreview");
+        const netEl = document.getElementById("netPricePreview");
+
+        if (totalPrice > 0) {
+          const net = getNetPrice(totalPrice, taxRate);
+          const calcTxt = (mode === "unit" && qtyVal > 1)
+            ? (qtyVal + " × " + fmt(rawVal) + " = " + fmt(totalPrice) + " • ")
+            : "";
+          netEl.textContent = calcTxt + (taxRate > 0
+            ? "Net (%" + taxRate + " kesinti): " + fmt(net)
+            : "Net tutar: " + fmt(net));
+        } else {
+          netEl.textContent = "Net tutar: —";
+        }
+
+        if (!count) { el.textContent = ""; return; }
+        const qtyLabel = qtyVal > 1 ? (" • " + qtyVal + " adet") : "";
+        if (totalPrice > 0) {
+          const net = getNetPrice(totalPrice, taxRate);
+          el.textContent = "Kişi başı net: " + fmt(net / count) + " (" + count + " kişi" + qtyLabel + ")";
+        } else {
+          el.textContent = count + " kişi seçili" + qtyLabel + " (fiyat sonra girilecek)";
+        }
+      }
+
+      function renderItemPills() {
+        const wrap = document.getElementById("itemPlayerPills");
+        wrap.innerHTML = "";
+        if (!state.players.length) {
+          wrap.innerHTML = '<span style="color:var(--muted);font-size:0.85rem;">Önce partiye oyuncu ekleyin veya Kadro Havuzundan seçin.</span>';
+          return;
+        }
+        state.players.forEach(function (p) {
+          const isSelected = selectedItemPlayerIds.has(p.id);
+          const pill = document.createElement("label");
+          pill.className = "pill" + (isSelected ? " selected" : "");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = isSelected;
+          cb.addEventListener("change", function () {
+            if (cb.checked) selectedItemPlayerIds.add(p.id);
+            else selectedItemPlayerIds.delete(p.id);
+            renderItemPills();
+            updateSharePreview();
+          });
+          pill.appendChild(cb);
+          pill.appendChild(document.createTextNode(" " + p.name));
+          wrap.appendChild(pill);
+        });
+      }
+
+      function renderPlayers() {
+        const body = document.getElementById("playersTableBody");
+        body.innerHTML = "";
+        const colSpan = isAdmin ? 4 : 3;
+        if (!state.players.length) {
+          body.innerHTML = '<tr><td colspan="' + colSpan + '" class="empty-state">Aktif partide oyuncu yok.</td></tr>';
+          return;
+        }
+        state.players.forEach(function (p) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = "<td><strong>" + p.name + "</strong></td>" +
+            '<td class="num" style="color:' + (p.balance > 0 ? "#fbbf24" : "var(--muted)") + ';font-weight:700;">' + fmt(p.balance) + "</td>" +
+            '<td class="num" style="color:#34d399;">' + fmt(p.paid) + "</td>";
+          if (isAdmin) {
+            const td = document.createElement("td");
+            td.className = "num";
+            const paidBtn = document.createElement("button");
+            paidBtn.className = "btn-success btn-sm";
+            paidBtn.textContent = "Ödendi";
+            paidBtn.disabled = p.balance <= 0;
+            paidBtn.addEventListener("click", function () {
+              p.paid = Number(p.paid || 0) + Number(p.balance || 0);
+              state.history.unshift({ id: "h_" + Date.now(), playerName: p.name, amount: p.balance, date: nowStr() });
+              p.balance = 0;
+              renderAll();
+              saveRemote();
+            });
+            const delBtn = document.createElement("button");
+            delBtn.className = "btn-outline btn-sm";
+            delBtn.style.marginLeft = "6px";
+            delBtn.textContent = "Sil";
+            delBtn.addEventListener("click", function () {
+              if (!confirm(p.name + " aktif partiden çıkarılsın mı?")) return;
+              state.players = state.players.filter(function (x) { return x.id !== p.id; });
+              selectedItemPlayerIds.delete(p.id);
+              renderAll();
+              saveRemote();
+            });
+            td.appendChild(paidBtn); td.appendChild(delBtn); tr.appendChild(td);
+          }
+          body.appendChild(tr);
+        });
+      }
+
+      function renderItems() {
+        const body = document.getElementById("itemsTableBody");
+        body.innerHTML = "";
+        const colSpan = isAdmin ? 6 : 5;
+        const filtered = state.items.filter(function (i) { return currentFilter === "all" || i.status === currentFilter; });
+        if (!filtered.length) {
+          body.innerHTML = '<tr><td colspan="' + colSpan + '" class="empty-state">Bu görünümde kayıtlı item yok.</td></tr>';
+          return;
+        }
+        filtered.forEach(function (item) {
+          const namesText = (item.playerIds || []).map(function (pid) {
+            const p = state.players.find(function (x) { return x.id === pid; });
+            return p ? p.name : "Silinmiş";
+          }).join(", ") || "—";
+
+          const tr = document.createElement("tr");
+          const tdDate = document.createElement("td");
+          tdDate.style.color = "var(--muted)";
+          tdDate.style.fontSize = "0.8rem";
+          tdDate.textContent = item.date || "-";
+
+          const tdName = document.createElement("td");
+          const cellWrap = document.createElement("div");
+          cellWrap.className = "item-cell";
+          if (item.image) {
+            const thumb = document.createElement("img");
+            thumb.className = "item-thumb";
+            thumb.src = item.image;
+            thumb.alt = item.name;
+            thumb.addEventListener("click", function () {
+              document.getElementById("lightboxImg").src = item.image;
+              document.getElementById("imgLightbox").classList.add("open");
+            });
+            cellWrap.appendChild(thumb);
+          }
+          const nameEl = document.createElement("strong");
+          nameEl.textContent = item.name;
+          cellWrap.appendChild(nameEl);
+          const qty = Math.max(1, Number(item.qty || 1));
+          if (qty > 1) {
+            const qBadge = document.createElement("span");
+            qBadge.className = "qty-badge";
+            qBadge.textContent = "x" + qty;
+            cellWrap.appendChild(qBadge);
+          }
+          tdName.appendChild(cellWrap);
+
+          const tdPlayers = document.createElement("td");
+          tdPlayers.style.fontSize = "0.82rem";
+          tdPlayers.style.color = "var(--muted)";
+          tdPlayers.textContent = namesText;
+
+          const tdStatus = document.createElement("td");
+          if (item.status === "pending") {
+            if (isAdmin) {
+              const wrap = document.createElement("div");
+              wrap.className = "inline-price";
+              const badge = document.createElement("span");
+              badge.className = "badge badge-pending";
+              badge.textContent = "Fiyat Bekliyor";
+              const inp = document.createElement("input");
+              inp.type = "number"; inp.step = "0.01"; inp.min = "0"; inp.placeholder = "Toplam M";
+              const taxInp = document.createElement("input");
+              taxInp.type = "number"; taxInp.step = "0.1"; taxInp.min = "0"; taxInp.max = "99";
+              taxInp.value = String(item.taxRate || 0);
+              taxInp.style.width = "58px";
+              taxInp.title = "Vergi / Komisyon %";
+              const btn = document.createElement("button");
+              btn.className = "btn-success btn-sm";
+              btn.textContent = "Paylaştır";
+              btn.addEventListener("click", function () {
+                const price = parseFloat(inp.value);
+                if (isNaN(price) || price <= 0) { alert("Geçerli fiyat girin."); return; }
+                item.price = price;
+                item.taxRate = getTaxRate(taxInp.value);
+                item.status = "sold";
+                applyItemBalance(item, 1);
+                renderAll(); saveRemote();
+              });
+              wrap.appendChild(badge); wrap.appendChild(inp); wrap.appendChild(taxInp); wrap.appendChild(btn);
+              tdStatus.appendChild(wrap);
+            } else {
+              tdStatus.innerHTML = '<span class="badge badge-pending">Fiyat Bekliyor</span>';
+            }
+          } else {
+            const netPrice = getNetPrice(item.price, item.taxRate);
+            const taxTxt = item.taxRate > 0 ? ' <span style="font-size:0.75rem;color:var(--muted);">(net ' + fmt(netPrice) + ', -%' + item.taxRate + ')</span>' : "";
+            tdStatus.innerHTML = '<span class="badge badge-sold">Satıldı</span> <strong>' + fmt(item.price) + '</strong>' + taxTxt;
+          }
+
+          const tdShare = document.createElement("td");
+          tdShare.className = "num";
+          const netSharePrice = getNetPrice(item.price, item.taxRate);
+          tdShare.textContent = item.status === "sold" ? fmt(netSharePrice / ((item.playerIds && item.playerIds.length) || 1)) : "—";
+
+          tr.appendChild(tdDate); tr.appendChild(tdName); tr.appendChild(tdPlayers); tr.appendChild(tdStatus); tr.appendChild(tdShare);
+
+          if (isAdmin) {
+            const tdAct = document.createElement("td");
+            tdAct.className = "num";
+            const actWrap = document.createElement("div");
+            actWrap.className = "action-btns";
+
+            const editBtn = document.createElement("button");
+            editBtn.className = "btn-outline btn-sm";
+            editBtn.textContent = "Düzenle";
+            editBtn.addEventListener("click", function () { openEditItemModal(item); });
+            actWrap.appendChild(editBtn);
+
+            if (item.status === "sold") {
+              const undoBtn = document.createElement("button");
+              undoBtn.className = "btn-outline btn-sm";
+              undoBtn.textContent = "Geri Al";
+              undoBtn.addEventListener("click", function () {
+                if (!confirm('"' + item.name + '" satışı geri alınıp bakiye etkisi düşülsün mü?')) return;
+                applyItemBalance(item, -1);
+                item.status = "pending";
+                item.price = 0;
+                renderAll(); saveRemote();
+              });
+              actWrap.appendChild(undoBtn);
+            }
+
+            const delBtn = document.createElement("button");
+            delBtn.className = "btn-outline btn-sm";
+            delBtn.textContent = "Sil";
+            delBtn.addEventListener("click", function () {
+              if (!confirm('"' + item.name + '" silinsin mi?')) return;
+              applyItemBalance(item, -1);
+              state.items = state.items.filter(function (x) { return x.id !== item.id; });
+              renderAll(); saveRemote();
+            });
+            actWrap.appendChild(delBtn);
+            tdAct.appendChild(actWrap);
+            tr.appendChild(tdAct);
+          }
+          body.appendChild(tr);
+        });
+      }
+
+      function renderHistory() {
+        const body = document.getElementById("historyTableBody");
+        body.innerHTML = "";
+        if (!state.history.length) {
+          body.innerHTML = '<tr><td colspan="3" class="empty-state">Henüz tamamlanmış ödeme kaydı yok.</td></tr>';
+          return;
+        }
+        state.history.forEach(function (h) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = '<td style="color:var(--muted);font-size:0.82rem;">' + h.date + "</td>" +
+            "<td><strong>" + h.playerName + "</strong></td>" +
+            '<td class="num" style="color:#34d399;font-weight:700;">' + fmt(h.amount) + "</td>";
+          body.appendChild(tr);
+        });
+      }
+
+      function renderRoster() {
+        const list = document.getElementById("rosterList");
+        list.innerHTML = "";
+        if (!roster.length) {
+          list.innerHTML = '<div class="empty-state">Havuzda henüz kayıtlı oyuncu yok.</div>';
+          return;
+        }
+        roster.forEach(function (name) {
+          const inParty = state.players.some(function (p) { return p.name.toLowerCase() === name.toLowerCase(); });
+          const row = document.createElement("div");
+          row.className = "roster-item";
+          row.innerHTML = '<label><input type="checkbox" class="roster-check" value="' + name + '" ' + (inParty ? "disabled" : "checked") + "><span>" + name + "</span>" + (inParty ? '<span class="badge badge-info">Partide</span>' : "") + "</label>";
+          const delBtn = document.createElement("button");
+          delBtn.className = "btn-outline btn-sm";
+          delBtn.textContent = "Sil";
+          delBtn.addEventListener("click", function () {
+            if (!requireAdmin()) return;
+            roster = roster.filter(function (r) { return r !== name; });
+            renderRoster(); saveRemote();
+          });
+          row.appendChild(delBtn); list.appendChild(row);
+        });
+      }
+
+      function renderAll() {
+        renderKPIs(); renderItemPills(); renderItemPoolSelect(); updateSharePreview();
+        renderPlayers(); renderItems(); renderHistory();
+      }
+
+      document.getElementById("btnAdminLogin").addEventListener("click", async function () {
+        const entered = prompt("Yönetici şifresini girin:");
+        if (entered === null) return;
+        const digest = await sha256Hex(entered);
+        if (digest === ADMIN_PASS_HASH) {
+          isAdmin = true;
+          try { window.sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (_) {}
+          applyAuthUI();
+        } else {
+          alert("Hatalı şifre!");
+        }
+      });
+
+      document.getElementById("btnAdminLogout").addEventListener("click", function () {
+        isAdmin = false;
+        try { window.sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
+        applyAuthUI();
+      });
+
+      document.getElementById("btnAddPlayerQuick").addEventListener("click", function () {
+        if (!requireBoardEditor()) return;
+        const inp = document.getElementById("quickPlayerName");
+        if (!addPlayerByName(inp.value)) { alert("Geçerli veya yeni bir oyuncu nicki girin."); return; }
+        inp.value = ""; renderAll(); saveRemote();
+      });
+
+      document.getElementById("btnAddItem").addEventListener("click", function () {
+        if (!requireBoardEditor()) return;
+        const name = document.getElementById("itemName").value.trim();
+        if (!name || !selectedItemPlayerIds.size) { alert("İtem ismi ve en az 1 oyuncu seçin."); return; }
+        const qty = Math.max(1, parseInt(document.getElementById("itemQty").value || "1", 10) || 1);
+        const taxRate = getTaxRate(document.getElementById("itemTaxRate").value);
+        const priceMode = document.getElementById("itemPriceMode").value;
+        const price = computeTotalPrice(document.getElementById("itemPrice").value, qty, priceMode);
+        const hasPrice = price > 0;
+        const imgData = getCurrentItemImage();
+        const item = {
+          id: "i_" + Date.now(),
+          name: name,
+          qty: qty,
+          taxRate: taxRate,
+          image: imgData || "",
+          price: hasPrice ? price : 0,
+          status: hasPrice ? "sold" : "pending",
+          playerIds: Array.from(selectedItemPlayerIds),
+          date: nowStr()
+        };
+        if (hasPrice) applyItemBalance(item, 1);
+        state.items.unshift(item);
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemQty").value = "1";
+        document.getElementById("itemPrice").value = "";
+        document.getElementById("itemTaxRate").value = "0";
+        clearItemImage();
+        renderAll(); saveRemote();
+      });
+
+      document.getElementById("itemName").addEventListener("input", updateSharePreview);
+      document.getElementById("itemPrice").addEventListener("input", updateSharePreview);
+      document.getElementById("itemQty").addEventListener("input", updateSharePreview);
+      document.getElementById("itemTaxRate").addEventListener("input", updateSharePreview);
+      document.getElementById("itemPriceMode").addEventListener("change", updateSharePreview);
+      document.getElementById("btnSelectAll").addEventListener("click", function () { selectedItemPlayerIds = new Set(state.players.map(function (p) { return p.id; })); renderItemPills(); updateSharePreview(); });
+      document.getElementById("btnClearSelection").addEventListener("click", function () { selectedItemPlayerIds.clear(); renderItemPills(); updateSharePreview(); });
+      document.getElementById("btnCopyLastItemParty").addEventListener("click", function () { const last = state.items[0]; if (!last || !Array.isArray(last.playerIds)) return; selectedItemPlayerIds = new Set(last.playerIds); renderItemPills(); updateSharePreview(); });
+
+      function openRoster() { if (!requireBoardEditor()) return; document.getElementById("rosterModal").classList.add("open"); renderRoster(); }
+      document.getElementById("btnOpenRoster").addEventListener("click", openRoster);
+      document.getElementById("btnOpenRosterFromParty").addEventListener("click", openRoster);
+      document.getElementById("btnCloseRoster").addEventListener("click", function () { document.getElementById("rosterModal").classList.remove("open"); });
+      document.getElementById("btnCancelRoster").addEventListener("click", function () { document.getElementById("rosterModal").classList.remove("open"); });
+      document.getElementById("btnAddToRoster").addEventListener("click", function () {
+        if (!requireAdmin()) return;
+        const box = document.getElementById("rosterBulkInput");
+        const sep = String.fromCharCode(10);
+        box.value.split(",").join(sep).split(";").join(sep).split(sep)
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean)
+          .forEach(function (n) {
+            if (!roster.some(function (r) { return r.toLowerCase() === n.toLowerCase(); })) roster.push(n);
+          });
+        box.value = ""; renderRoster(); saveRemote();
+      });
+      document.getElementById("btnClearRoster").addEventListener("click", function () {
+        if (!requireAdmin()) return;
+        if (!confirm("Havuz tamamen temizlensin mi?")) return;
+        roster = []; renderRoster(); saveRemote();
+      });
+      document.getElementById("btnAddSelectedRoster").addEventListener("click", function () {
+        if (!requireAdmin()) return;
+        document.querySelectorAll(".roster-check:checked").forEach(function (ch) { addPlayerByName(ch.value); });
+        document.getElementById("rosterModal").classList.remove("open");
+        renderAll(); saveRemote();
+      });
+
+      document.getElementById("btnExport").addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify({ state: state, roster: roster, itemPool: itemPool }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = "rise_online_dv_farm_yedek.json"; a.click();
+        URL.revokeObjectURL(url);
+      });
+      document.getElementById("btnImport").addEventListener("click", function () { if (!requireBoardEditor()) return; document.getElementById("importInput").click(); });
+      document.getElementById("importInput").addEventListener("change", function (e) {
+        if (!requireAdmin()) return;
+        const file = e.target.files && e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          const parsed = safeParse(reader.result, null); if (!parsed || !parsed.state) return;
+          state = { players: parsed.state.players || [], items: parsed.state.items || [], history: parsed.state.history || [] };
+          roster = Array.isArray(parsed.roster) ? parsed.roster : roster; itemPool = Array.isArray(parsed.itemPool) ? parsed.itemPool : itemPool;
+          renderAll(); saveRemote();
+        };
+        reader.readAsText(file); e.target.value = "";
+      });
+      document.getElementById("btnReset").addEventListener("click", function () {
+        if (!requireBoardEditor()) return;
+        if (!confirm("Aktif parti, itemler ve geçmiş silinsin mi? (Kadro Havuzu korunur)")) return;
+        state = { players: [], items: [], history: [] };
+        selectedItemPlayerIds.clear();
+        renderAll(); saveRemote();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tab = btn.getAttribute("data-tab");
+          document.getElementById("tab-main").style.display = tab === "main" ? "block" : "none";
+          document.getElementById("tab-history").style.display = tab === "history" ? "block" : "none";
+          document.getElementById("tab-members").style.display = tab === "members" ? "block" : "none";
+          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+        });
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderItems();
+        });
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) loadRemote();
+      });
+
+      window.addEventListener("beforeunload", function () {
+        if (streamSource) streamSource.close();
+        stopFallbackPolling();
+      });
+
+      let currentUploadedImageData = "";
+
+      function updateImagePreview(srcVal, label) {
+        const box = document.getElementById("itemImagePreviewBox");
+        const img = document.getElementById("itemImagePreview");
+        const meta = document.getElementById("itemImageMeta");
+        if (!srcVal) {
+          box.classList.remove("open");
+          img.removeAttribute("src");
+          return;
+        }
+        img.src = srcVal;
+        meta.textContent = label || "Resim hazır";
+        box.classList.add("open");
+      }
+
+      function clearItemImage() {
+        currentUploadedImageData = "";
+        document.getElementById("itemImageUrl").value = "";
+        document.getElementById("itemImageFile").value = "";
+        updateImagePreview("", "");
+      }
+
+      function getCurrentItemImage() {
+        if (currentUploadedImageData) return currentUploadedImageData;
+        return document.getElementById("itemImageUrl").value.trim();
+      }
+
+      function compressImageFile(file, cb) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 480;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            cb(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById("itemImageFile").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, function (dataUrl) {
+          currentUploadedImageData = dataUrl;
+          document.getElementById("itemImageUrl").value = "";
+          updateImagePreview(dataUrl, file.name + " (sıkıştırıldı)");
+        });
+      });
+
+      document.getElementById("itemImageUrl").addEventListener("input", function () {
+        const val = this.value.trim();
+        currentUploadedImageData = "";
+        updateImagePreview(val, val ? "URL görseli" : "");
+      });
+
+      document.getElementById("btnClearItemImage").addEventListener("click", clearItemImage);
+
+      document.getElementById("imgLightbox").addEventListener("click", function () {
+        this.classList.remove("open");
+      });
+
+      let editingItemId = null;
+      let editingPlayerIds = new Set();
+
+      function renderEditItemPills() {
+        const wrap = document.getElementById("editItemPlayerPills");
+        wrap.innerHTML = "";
+        state.players.forEach(function (p) {
+          const sel = editingPlayerIds.has(p.id);
+          const pill = document.createElement("label");
+          pill.className = "pill" + (sel ? " selected" : "");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = sel;
+          cb.addEventListener("change", function () {
+            if (cb.checked) editingPlayerIds.add(p.id);
+            else editingPlayerIds.delete(p.id);
+            renderEditItemPills();
+          });
+          pill.appendChild(cb);
+          pill.appendChild(document.createTextNode(" " + p.name));
+          wrap.appendChild(pill);
+        });
+      }
+
+      function openEditItemModal(item) {
+        editingItemId = item.id;
+        editingPlayerIds = new Set(item.playerIds || []);
+        document.getElementById("editItemName").value = item.name || "";
+        document.getElementById("editItemQty").value = String(Math.max(1, Number(item.qty || 1)));
+        document.getElementById("editItemStatus").value = item.status || "pending";
+        const editIsScroll = isScrollItemName(item.name);
+        const editModeSel = document.getElementById("editItemPriceMode");
+        editModeSel.style.display = editIsScroll ? "" : "none";
+        editModeSel.value = "total";
+        document.getElementById("editItemPrice").value = item.price > 0 ? String(item.price) : "";
+        document.getElementById("editItemTax").value = String(item.taxRate || 0);
+        renderEditItemPills();
+        document.getElementById("editItemModal").classList.add("open");
+      }
+
+      document.getElementById("editItemName").addEventListener("input", function () {
+        const isScr = isScrollItemName(this.value);
+        const sel = document.getElementById("editItemPriceMode");
+        sel.style.display = isScr ? "" : "none";
+        if (!isScr) sel.value = "total";
+      });
+
+      document.getElementById("btnCloseEditItem").addEventListener("click", function () {
+        document.getElementById("editItemModal").classList.remove("open");
+      });
+      document.getElementById("btnCancelEditItem").addEventListener("click", function () {
+        document.getElementById("editItemModal").classList.remove("open");
+      });
+      document.getElementById("btnSaveEditItem").addEventListener("click", function () {
+        if (!requireAdmin() || !editingItemId) return;
+        const item = state.items.find(function (x) { return x.id === editingItemId; });
+        if (!item) return;
+        const name = document.getElementById("editItemName").value.trim();
+        if (!name || !editingPlayerIds.size) { alert("İtem adı ve en az 1 katılımcı seçin."); return; }
+        const status = document.getElementById("editItemStatus").value;
+        const newQty = Math.max(1, parseInt(document.getElementById("editItemQty").value || "1", 10) || 1);
+        const editMode = document.getElementById("editItemPriceMode").value;
+        const priceVal = computeTotalPrice(document.getElementById("editItemPrice").value, newQty, editMode);
+        if (status === "sold" && priceVal <= 0) { alert("Satıldı durumunda geçerli fiyat girin."); return; }
+
+        applyItemBalance(item, -1);
+        item.name = name;
+        item.qty = newQty;
+        item.status = status;
+        item.price = status === "sold" ? priceVal : 0;
+        item.taxRate = getTaxRate(document.getElementById("editItemTax").value);
+        item.playerIds = Array.from(editingPlayerIds);
+        applyItemBalance(item, 1);
+
+        document.getElementById("editItemModal").classList.remove("open");
+        editingItemId = null;
+        renderAll();
+        saveRemote();
+      });
+
+      function buildShareReport() {
+        const soldItems = state.items.filter(function (i) { return i.status === "sold"; });
+        const totalNetSales = soldItems.reduce(function (s, i) { return s + getNetPrice(i.price, i.taxRate); }, 0);
+        const totalBal = state.players.reduce(function (s, p) { return s + Number(p.balance || 0); }, 0);
+        const pending = state.items.filter(function (i) { return i.status === "pending"; });
+        const dates = state.items.map(function (i) { return i.date; }).filter(Boolean);
+        const rangeTxt = dates.length > 1
+          ? (dates[dates.length - 1] + " - " + dates[0])
+          : (dates[0] || nowStr());
+
+        const lines = [
+          "⚔️ *Reincarnation Farm Raporu*",
+          "• Tarih Aralığı: " + rangeTxt,
+          "• Toplam Net Satış: " + fmt(totalNetSales),
+          "• Güncel Alacak: " + fmt(totalBal),
+          "• Fiyat Bekleyen: " + pending.length + " item",
+          "",
+          "*Parti Bakiyeleri (Alacak / Toplam Alınan / Toplam Kazanç):*"
+        ];
+        if (!state.players.length) {
+          lines.push("- Oyuncu yok");
+        } else {
+          state.players.forEach(function (p) {
+            const totalEarned = Number(p.balance || 0) + Number(p.paid || 0);
+            lines.push("- " + p.name + ": " + fmt(p.balance) + " / " + fmt(p.paid) + " / *" + fmt(totalEarned) + "*");
+          });
+        }
+        if (soldItems.length) {
+          lines.push("", "*Satılan İtemler:*");
+          soldItems.slice(0, 15).forEach(function (i) {
+            const q = Math.max(1, Number(i.qty || 1));
+            const net = getNetPrice(i.price, i.taxRate);
+            const taxTxt = i.taxRate > 0 ? " (-%" + i.taxRate + ")" : "";
+            lines.push("- " + i.name + (q > 1 ? " x" + q : "") + ": " + fmt(net) + taxTxt);
+          });
+        }
+        if (pending.length) {
+          lines.push("", "*Fiyat Bekleyen İtemler:*");
+          pending.forEach(function (i) {
+            const q = Math.max(1, Number(i.qty || 1));
+            lines.push("- " + i.name + (q > 1 ? " x" + q : ""));
+          });
+        }
+        return lines.join(String.fromCharCode(10));
+      }
+
+      document.getElementById("btnCopyReport").addEventListener("click", async function () {
+        const text = buildShareReport();
+        try {
+          await navigator.clipboard.writeText(text);
+          alert("Rapor panoya kopyalandı! Discord veya WhatsApp'a yapıştırabilirsin.");
+        } catch (_) {
+          prompt("Raporu kopyala:", text);
+        }
+      });
+
+      let poolUploadedImageData = "";
+
+      function renderItemPoolSelect() {
+        const sel = document.getElementById("itemPoolSelect");
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">İtem Havuzundan Seç...</option>';
+        itemPool.forEach(function (entry, idx) {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = entry.name + (entry.price > 0 ? " (" + entry.price + " M)" : "");
+          sel.appendChild(opt);
+        });
+        if (prev && itemPool[Number(prev)]) sel.value = prev;
+      }
+
+      function renderItemPoolModal() {
+        const list = document.getElementById("itemPoolList");
+        list.innerHTML = "";
+        if (!itemPool.length) {
+          list.innerHTML = '<div class="empty-state">İtem havuzunda henüz kayıtlı item yok.</div>';
+          return;
+        }
+        itemPool.forEach(function (entry, idx) {
+          const row = document.createElement("div");
+          row.className = "roster-item";
+          const left = document.createElement("div");
+          left.className = "item-cell";
+          if (entry.image) {
+            const thumb = document.createElement("img");
+            thumb.className = "item-thumb";
+            thumb.src = entry.image;
+            thumb.alt = entry.name;
+            left.appendChild(thumb);
+          }
+          const txt = document.createElement("div");
+          txt.innerHTML = "<strong>" + entry.name + "</strong><div style=\"font-size:0.78rem;color:var(--muted);\">" + (entry.price > 0 ? fmt(entry.price) : "Fiyat yok") + "</div>";
+          left.appendChild(txt);
+
+          const actions = document.createElement("div");
+          actions.style.display = "flex";
+          actions.style.gap = "6px";
+          const useBtn = document.createElement("button");
+          useBtn.type = "button";
+          useBtn.className = "btn-success btn-sm";
+          useBtn.textContent = "Forma Aktar";
+          useBtn.addEventListener("click", function () {
+            applyPoolItemToForm(entry);
+            document.getElementById("itemPoolModal").classList.remove("open");
+          });
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-outline btn-sm";
+          delBtn.textContent = "Sil";
+          delBtn.addEventListener("click", function () {
+            if (!requireAdmin()) return;
+            itemPool.splice(idx, 1);
+            renderItemPoolModal();
+            renderItemPoolSelect();
+            saveRemote();
+          });
+          actions.appendChild(useBtn);
+          actions.appendChild(delBtn);
+          row.appendChild(left);
+          row.appendChild(actions);
+          list.appendChild(row);
+        });
+      }
+
+      function applyPoolItemToForm(entry) {
+        if (!entry) return;
+        document.getElementById("itemName").value = entry.name || "";
+        document.getElementById("itemPrice").value = entry.price > 0 ? String(entry.price) : "";
+        clearItemImage();
+        if (entry.image) {
+          if (entry.image.startsWith("data:")) {
+            currentUploadedImageData = entry.image;
+            updateImagePreview(entry.image, "Havuz görseli");
+          } else {
+            document.getElementById("itemImageUrl").value = entry.image;
+            updateImagePreview(entry.image, "Havuz URL görseli");
+          }
+        }
+        updateSharePreview();
+      }
+
+      document.getElementById("itemPoolSelect").addEventListener("change", function () {
+        if (this.value === "") return;
+        const entry = itemPool[Number(this.value)];
+        if (entry) applyPoolItemToForm(entry);
+      });
+
+      document.getElementById("btnSaveCurrentToPool").addEventListener("click", function () {
+        if (!requireBoardEditor()) return;
+        const name = document.getElementById("itemName").value.trim();
+        if (!name) { alert("Önce bir item ismi girin."); return; }
+        const priceVal = parseFloat(document.getElementById("itemPrice").value);
+        const price = (!isNaN(priceVal) && priceVal > 0) ? priceVal : 0;
+        const img = getCurrentItemImage();
+        const existingIdx = itemPool.findIndex(function (x) { return x.name.toLowerCase() === name.toLowerCase(); });
+        const record = { name: name, price: price, image: img || "" };
+        if (existingIdx >= 0) itemPool[existingIdx] = record;
+        else itemPool.push(record);
+        renderItemPoolSelect();
+        saveRemote();
+        alert('"' + name + '" İtem Havuzuna kaydedildi.');
+      });
+
+      document.getElementById("btnOpenItemPool").addEventListener("click", function () {
+        if (!requireBoardEditor()) return;
+        document.getElementById("itemPoolModal").classList.add("open");
+        renderItemPoolModal();
+      });
+      document.getElementById("btnCloseItemPool").addEventListener("click", function () {
+        document.getElementById("itemPoolModal").classList.remove("open");
+      });
+      document.getElementById("btnCancelItemPool").addEventListener("click", function () {
+        document.getElementById("itemPoolModal").classList.remove("open");
+      });
+
+      document.getElementById("poolItemImgFile").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, function (dataUrl) {
+          poolUploadedImageData = dataUrl;
+          document.getElementById("poolItemImgUrl").value = file.name + " (hazır)";
+        });
+      });
+
+      document.getElementById("btnAddToItemPool").addEventListener("click", function () {
+        if (!requireAdmin()) return;
+        const name = document.getElementById("poolItemName").value.trim();
+        if (!name) { alert("İtem adı girin."); return; }
+        const priceVal = parseFloat(document.getElementById("poolItemPrice").value);
+        const price = (!isNaN(priceVal) && priceVal > 0) ? priceVal : 0;
+        const urlInput = document.getElementById("poolItemImgUrl").value.trim();
+        const img = poolUploadedImageData || (urlInput.endsWith("(hazır)") ? "" : urlInput);
+        const existingIdx = itemPool.findIndex(function (x) { return x.name.toLowerCase() === name.toLowerCase(); });
+        const record = { name: name, price: price, image: img || "" };
+        if (existingIdx >= 0) itemPool[existingIdx] = record;
+        else itemPool.push(record);
+        document.getElementById("poolItemName").value = "";
+        document.getElementById("poolItemPrice").value = "";
+        document.getElementById("poolItemImgUrl").value = "";
+        document.getElementById("poolItemImgFile").value = "";
+        poolUploadedImageData = "";
+        renderItemPoolModal();
+        renderItemPoolSelect();
+        saveRemote();
+      });
+
+      document.getElementById("btnClearItemPool").addEventListener("click", function () {
+        if (!requireAdmin()) return;
+        if (!confirm("İtem havuzu tamamen temizlensin mi?")) return;
+        itemPool = [];
+        renderItemPoolModal();
+        renderItemPoolSelect();
+        saveRemote();
+      });
+
+
+      let memberModalMode = "login"; // "login" | "register"
+
+      function updatePendingBadge() {
+        const cnt = Object.keys(memberRequestsMap || {}).length;
+        const badge = document.getElementById("mgmtPendingBadge");
+        const reqCnt = document.getElementById("pendingReqCount");
+        if (reqCnt) reqCnt.textContent = String(cnt);
+        if (badge) {
+          badge.textContent = String(cnt);
+          badge.style.display = cnt > 0 ? "inline-block" : "none";
+        }
+      }
+
+      function setMemberModalMode(mode) {
+        memberModalMode = mode;
+        const isReg = mode === "register";
+        document.getElementById("modeMemberLogin").classList.toggle("active", !isReg);
+        document.getElementById("modeMemberRegister").classList.toggle("active", isReg);
+        document.getElementById("memberModalTitle").textContent = isReg
+          ? "Üyelik Başvurusu (Yönetici Onaylı)"
+          : "Üye Girişi (Kullanıcı Adı & PIN)";
+        document.getElementById("memberModalDesc").innerHTML = isReg
+          ? "Kullanıcı adınızı ve PIN'inizi yazıp başvuru gönderin. Yönetici onayladığında giriş yapabilirsiniz."
+          : "Onaylanmış hesabınızla giriş yapın. Hesabınız yoksa <strong>Üyelik Başvurusu</strong> sekmesinden talep gönderebilirsiniz.";
+        document.getElementById("btnSubmitMemberLogin").textContent = isReg ? "Başvuru Gönder" : "Giriş Yap";
+      }
+
+      function openMemberLoginModal() {
+        document.getElementById("memberLoginUser").value = "";
+        document.getElementById("memberLoginPin").value = "";
+        setMemberModalMode("login");
+        document.getElementById("memberLoginModal").classList.add("open");
+      }
+      document.getElementById("btnMemberLogin").addEventListener("click", openMemberLoginModal);
+      var hdrMemBtnEl = document.getElementById("btnMemberLoginHeader");
+      if (hdrMemBtnEl) hdrMemBtnEl.addEventListener("click", openMemberLoginModal);
+      document.getElementById("modeMemberLogin").addEventListener("click", function () { setMemberModalMode("login"); });
+      document.getElementById("modeMemberRegister").addEventListener("click", function () { setMemberModalMode("register"); });
+      document.getElementById("btnCloseMemberLogin").addEventListener("click", function () {
+        document.getElementById("memberLoginModal").classList.remove("open");
+      });
+      document.getElementById("btnCancelMemberLogin").addEventListener("click", function () {
+        document.getElementById("memberLoginModal").classList.remove("open");
+      });
+      document.getElementById("btnSubmitMemberLogin").addEventListener("click", async function () {
+        const rawUser = document.getElementById("memberLoginUser").value.trim();
+        const pin = document.getElementById("memberLoginPin").value.trim();
+        const key = normalizeMemberKey(rawUser);
+        if (!key || pin.length < 4) {
+          alert("Geçerli kullanıcı adı ve en az 4 haneli PIN girin.");
+          return;
+        }
+        await loadRemote();
+        const digest = await sha256Hex(pin);
+
+        if (memberModalMode === "register") {
+          if (memberAuthMap[key]) {
+            alert("Bu kullanıcı adı zaten onaylanmış. Giriş Yap sekmesinden deneyin.");
+            return;
+          }
+          memberRequestsMap[key] = { username: rawUser, pinHash: digest, requestedAt: Date.now() };
+          await fetch(MEMBER_REQUESTS_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(memberRequestsMap)
+          });
+          updatePendingBadge();
+          document.getElementById("memberLoginModal").classList.remove("open");
+          alert("Başvurunuz gönderildi! Yönetici onayladığında kullanıcı adı ve PIN'inizle giriş yapabilirsiniz.");
+          return;
+        }
+
+        const record = memberAuthMap[key];
+        if (!record || !record.pinHash) {
+          if (memberRequestsMap[key]) {
+            alert("Üyelik başvurunuz henüz yönetici tarafından onaylanmamış.");
+          } else {
+            alert("Bu kullanıcı adı kayıtlı değil. Üyelik Başvurusu sekmesinden talep gönderebilirsiniz.");
+          }
+          return;
+        }
+        if (digest !== record.pinHash) {
+          alert("Hatalı PIN!");
+          return;
+        }
+        activeMember = { key: key, username: record.username || rawUser };
+        viewingMemberKey = key;
+        try { window.sessionStorage.setItem(MEMBER_SESSION_KEY, JSON.stringify(activeMember)); } catch (_) {}
+        if (!memberBoardsMap[key]) {
+          memberBoardsMap[key] = {
+            owner: activeMember.username,
+            state: { players: [], items: [], history: [] },
+            roster: [],
+            itemPool: [],
+            updatedAt: Date.now()
+          };
+        }
+        document.getElementById("memberLoginModal").classList.remove("open");
+        syncBoardViewFromSources();
+        applyAuthUI();
+      });
+
+      document.getElementById("btnMemberLogout").addEventListener("click", function () {
+        activeMember = null;
+        viewingMemberKey = null;
+        try { window.sessionStorage.removeItem(MEMBER_SESSION_KEY); } catch (_) {}
+        syncBoardViewFromSources();
+        applyAuthUI();
+      });
+
+      document.getElementById("btnSwitchToAdminBoard").addEventListener("click", function () {
+        viewingMemberKey = null;
+        syncBoardViewFromSources();
+        applyAuthUI();
+      });
+
+      document.getElementById("btnSwitchToMyBoard").addEventListener("click", function () {
+        if (!activeMember) return;
+        viewingMemberKey = activeMember.key;
+        syncBoardViewFromSources();
+        applyAuthUI();
+      });
+
+      function renderMemberRequestsList() {
+        const list = document.getElementById("memberRequestsList");
+        if (!list) return;
+        list.innerHTML = "";
+        const keys = Object.keys(memberRequestsMap || {});
+        if (!keys.length) {
+          list.innerHTML = '<div class="empty-state" style="padding:12px;">Onay bekleyen başvuru yok.</div>';
+          return;
+        }
+        keys.forEach(function (k) {
+          const req = memberRequestsMap[k];
+          const row = document.createElement("div");
+          row.className = "roster-item";
+          row.innerHTML = '<div><strong>' + (req.username || k) + '</strong><div style="font-size:0.76rem;color:var(--amber);">Onay bekliyor</div></div>';
+          const actions = document.createElement("div");
+          actions.style.display = "flex";
+          actions.style.gap = "6px";
+          const seedLabel = document.createElement("label");
+          seedLabel.style.cssText = "display:inline-flex;align-items:center;gap:4px;font-size:0.76rem;color:var(--muted);cursor:pointer;margin-right:4px;";
+          const seedCb = document.createElement("input");
+          seedCb.type = "checkbox";
+          seedCb.checked = true;
+          seedLabel.appendChild(seedCb);
+          seedLabel.appendChild(document.createTextNode("Havuz şablonu"));
+          actions.appendChild(seedLabel);
+
+          const approveBtn = document.createElement("button");
+          approveBtn.type = "button";
+          approveBtn.className = "btn-success btn-sm";
+          approveBtn.textContent = "Onayla";
+          approveBtn.addEventListener("click", async function () {
+            if (!requireAdmin()) return;
+            memberAuthMap[k] = { username: req.username || k, pinHash: req.pinHash, updatedAt: Date.now() };
+            const seedRoster = seedCb.checked ? adminMainRoster.slice() : [];
+            const seedPool = seedCb.checked ? adminMainItemPool.slice() : [];
+            if (!memberBoardsMap[k]) {
+              memberBoardsMap[k] = {
+                owner: req.username || k,
+                state: { players: [], items: [], history: [] },
+                roster: seedRoster,
+                itemPool: seedPool,
+                updatedAt: Date.now()
+              };
+            } else if (seedCb.checked) {
+              if (!Array.isArray(memberBoardsMap[k].roster) || !memberBoardsMap[k].roster.length) {
+                memberBoardsMap[k].roster = seedRoster;
+              }
+              if (!Array.isArray(memberBoardsMap[k].itemPool) || !memberBoardsMap[k].itemPool.length) {
+                memberBoardsMap[k].itemPool = seedPool;
+              }
+            }
+            delete memberRequestsMap[k];
+            await saveMemberAuthRemote();
+            await fetch(MEMBER_REQUESTS_URL, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(memberRequestsMap)
+            });
+            await fetch(DB_ROOT + "/memberBoards/" + encodeURIComponent(k) + ".json", {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(memberBoardsMap[k])
+            });
+            updatePendingBadge();
+            renderMemberRequestsList();
+            renderMemberMgmtList();
+            renderMemberBoardsTab();
+          });
+          const rejectBtn = document.createElement("button");
+          rejectBtn.type = "button";
+          rejectBtn.className = "btn-danger btn-sm";
+          rejectBtn.textContent = "Reddet";
+          rejectBtn.addEventListener("click", async function () {
+            if (!requireAdmin()) return;
+            delete memberRequestsMap[k];
+            await fetch(MEMBER_REQUESTS_URL, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(memberRequestsMap)
+            });
+            updatePendingBadge();
+            renderMemberRequestsList();
+          });
+          actions.appendChild(approveBtn);
+          actions.appendChild(rejectBtn);
+          row.appendChild(actions);
+          list.appendChild(row);
+        });
+      }
+
+      function renderMemberMgmtList() {
+        renderMemberRequestsList();
+        const list = document.getElementById("memberMgmtList");
+        list.innerHTML = "";
+        const keys = Object.keys(memberAuthMap || {});
+        if (!keys.length) {
+          list.innerHTML = '<div class="empty-state">Henüz üye hesabı yok.</div>';
+          return;
+        }
+        keys.forEach(function (k) {
+          const rec = memberAuthMap[k];
+          const row = document.createElement("div");
+          row.className = "roster-item";
+          row.innerHTML = '<div><strong>' + (rec.username || k) + '</strong><div style="font-size:0.76rem;color:var(--muted);">PIN tanımlı</div></div>';
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-outline btn-sm";
+          delBtn.textContent = "Sil";
+          delBtn.addEventListener("click", async function () {
+            if (!requireAdmin()) return;
+            if (!confirm((rec.username || k) + " hesabı ve tablosu silinsin mi?")) return;
+            delete memberAuthMap[k];
+            delete memberBoardsMap[k];
+            await saveMemberAuthRemote();
+            await fetch(DB_ROOT + "/memberBoards/" + encodeURIComponent(k) + ".json", { method: "DELETE" });
+            renderMemberMgmtList();
+            renderMemberBoardsTab();
+          });
+          row.appendChild(delBtn);
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById("btnOpenMemberMgmt").addEventListener("click", async function () {
+        if (!requireAdmin()) return;
+        await loadRemote();
+        renderMemberMgmtList();
+        document.getElementById("memberMgmtModal").classList.add("open");
+      });
+      document.getElementById("btnCloseMemberMgmt").addEventListener("click", function () {
+        document.getElementById("memberMgmtModal").classList.remove("open");
+      });
+      document.getElementById("btnCancelMemberMgmt").addEventListener("click", function () {
+        document.getElementById("memberMgmtModal").classList.remove("open");
+      });
+      document.getElementById("btnCreateMemberAccount").addEventListener("click", async function () {
+        if (!requireAdmin()) return;
+        const rawUser = document.getElementById("newMemberUser").value.trim();
+        const pin = document.getElementById("newMemberPin").value.trim();
+        const key = normalizeMemberKey(rawUser);
+        if (!key || pin.length < 4) {
+          alert("Geçerli kullanıcı adı ve en az 4 haneli PIN girin.");
+          return;
+        }
+        const pinHash = await sha256Hex(pin);
+        memberAuthMap[key] = { username: rawUser, pinHash: pinHash, updatedAt: Date.now() };
+        const seedManual = document.getElementById("newMemberSeedTemplate").checked;
+        if (!memberBoardsMap[key]) {
+          memberBoardsMap[key] = {
+            owner: rawUser,
+            state: { players: [], items: [], history: [] },
+            roster: seedManual ? adminMainRoster.slice() : [],
+            itemPool: seedManual ? adminMainItemPool.slice() : [],
+            updatedAt: Date.now()
+          };
+        }
+        await saveMemberAuthRemote();
+        await fetch(DB_ROOT + "/memberBoards/" + encodeURIComponent(key) + ".json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(memberBoardsMap[key])
+        });
+        document.getElementById("newMemberUser").value = "";
+        document.getElementById("newMemberPin").value = "";
+        renderMemberMgmtList();
+        renderMemberBoardsTab();
+        alert('"' + rawUser + '" için üye hesabı kaydedildi.');
+      });
+
+      
+      (function () {
+        const btnMore = document.getElementById("btnMoreActions");
+        const panelMore = document.getElementById("moreActionsPanel");
+        if (!btnMore || !panelMore) return;
+        function positionMorePanel() {
+          const rect = btnMore.getBoundingClientRect();
+          const measuredWidth = panelMore.getBoundingClientRect().width || panelMore.offsetWidth || 248;
+          const panelWidth = Math.max(228, measuredWidth);
+          // Diğer butonunun tam altında, sağ kenarı butonun sağını/ekranı taşmayacak şekilde hizala
+          let left = rect.right - panelWidth;
+          if (left + panelWidth > window.innerWidth - 12) {
+            left = window.innerWidth - panelWidth - 12;
+          }
+          if (left < 12) left = 12;
+          const top = rect.bottom + 8;
+          panelMore.style.left = Math.round(left) + "px";
+          panelMore.style.top = Math.round(top) + "px";
+        }
+        function closeMorePanel() {
+          panelMore.classList.remove("open");
+          btnMore.setAttribute("aria-expanded", "false");
+        }
+        btnMore.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const willOpen = !panelMore.classList.contains("open");
+          if (willOpen) {
+            panelMore.classList.add("open");
+            btnMore.setAttribute("aria-expanded", "true");
+            positionMorePanel();
+            requestAnimationFrame(positionMorePanel);
+          } else {
+            closeMorePanel();
+          }
+        });
+        panelMore.addEventListener("click", function (e) {
+          if (e.target.closest("button")) closeMorePanel();
+        });
+        document.addEventListener("click", function (e) {
+          if (!e.target.closest(".more-menu-wrap") && !panelMore.contains(e.target)) {
+            closeMorePanel();
+          }
+        });
+        window.addEventListener("resize", function () {
+          if (panelMore.classList.contains("open")) positionMorePanel();
+        });
+        window.addEventListener("scroll", function () {
+          if (panelMore.classList.contains("open")) positionMorePanel();
+        }, { passive: true });
+      })();
+
+      loadLocal();
+      applyAuthUI();
+      startRealtimeStream();
+    })();
+  </script>
+</body>
+</html>
