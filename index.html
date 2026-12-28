@@ -948,6 +948,16 @@
     .right-rail .crypto-coin-sym { display: block; margin-left: 0; font-size: 0.62rem; }
     .right-rail .crypto-table td[colspan] { white-space: normal; }
 
+    /* === Döviz şeridi === */
+    .doviz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .doviz-item { background: rgba(16, 11, 26, 0.66); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; }
+    .doviz-item:last-child:nth-child(odd) { grid-column: 1 / -1; text-align: center; }
+    .doviz-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+    .doviz-value { font-size: 1.12rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.3; }
+    .doviz-change { font-size: 0.72rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .doviz-item.up .doviz-change { color: #34d399; }
+    .doviz-item.down .doviz-change { color: #fb7185; }
+
     /* === Radyo === */
     .side-rail { max-height: calc(100vh - 40px); overflow-y: auto; scrollbar-width: thin; }
     .radio-list { max-height: 320px; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 6px; }
@@ -1318,6 +1328,23 @@
         </table>
       </div>
       <p style="margin-top:10px;font-size:0.72rem;color:var(--muted);">Anlık fiyatlar Binance, diğer veriler CoinGecko üzerinden bilgilendirme amaçlıdır.</p>
+    </section>
+
+    <section class="crypto-markets-card" id="dovizSection">
+      <div class="gb-compare-header">
+        <div>
+          <div class="card-title">Döviz &amp; Altın</div>
+          <div class="gb-compare-meta" style="margin-top:6px;">
+            <span class="gb-pill" id="dovizStatusPill">● Yükleniyor...</span>
+            <span class="gb-pill" id="dovizUpdatedPill">Son güncelleme: —</span>
+          </div>
+        </div>
+        <div class="gb-compare-controls">
+          <a class="crypto-link" href="https://www.doviz.com" target="_blank" rel="noopener noreferrer">doviz.com ↗</a>
+        </div>
+      </div>
+      <div class="doviz-grid" id="dovizGrid"></div>
+      <p style="margin-top:10px;font-size:0.72rem;color:var(--muted);">Kaynak: doviz.com. Bilgilendirme amaçlıdır.</p>
     </section>
       </aside>
     </div>
@@ -3947,6 +3974,67 @@
       if (btnCryptoRef) btnCryptoRef.addEventListener("click", fetchCryptoMarkets);
       fetchCryptoMarkets();
       setInterval(function () { if (!document.hidden) fetchCryptoMarkets(); }, 60000);
+
+      // === DÖVİZ ŞERİDİ (doviz.com, Worker üzerinden) ===
+      (function () {
+        const DOVIZ_WORKER_URL = "https://doviz.alisan-akk.workers.dev";
+        const grid = document.getElementById("dovizGrid");
+        const statusEl = document.getElementById("dovizStatusPill");
+        const updEl = document.getElementById("dovizUpdatedPill");
+        if (!grid) return;
+        const NAMES = [["gram-altin", "GRAM ALTIN"], ["dolar", "DOLAR"], ["euro", "EURO"], ["sterlin", "STERLİN"],
+          ["bitcoin", "BITCOIN"], ["gumus", "GRAM GÜMÜŞ"], ["brent", "BRENT"]];
+        const cards = {};
+        let busy = false;
+
+        NAMES.forEach(function (n) {
+          const el = document.createElement("div");
+          el.className = "doviz-item";
+          ["doviz-label", "doviz-value", "doviz-change"].forEach(function (cls) {
+            const child = document.createElement("div");
+            child.className = cls;
+            child.textContent = "—";
+            el.appendChild(child);
+          });
+          el.children[0].textContent = n[1];
+          grid.appendChild(el);
+          cards[n[0]] = el;
+        });
+
+        async function load() {
+          if (busy) return;
+          busy = true;
+          try {
+            const res = await fetch(DOVIZ_WORKER_URL, { cache: "no-store", signal: AbortSignal.timeout(10000) });
+            const json = await res.json();
+            if (!json || !json.ok || !Array.isArray(json.items)) throw new Error("Geçersiz yanıt");
+            json.items.forEach(function (x) {
+              const el = cards[x.id];
+              if (!el) return;
+              const value = el.children[1];
+              if (value.textContent !== "—" && value.textContent !== x.value && value.animate) {
+                value.animate([{ color: "#fde68a" }, { color: "#fbf4ff" }], { duration: 900 });
+              }
+              value.textContent = x.value;
+              el.children[2].textContent = "%" + x.pct + " (" + x.diff + ")";
+              const pct = parseFloat(String(x.pct).replace(",", "."));
+              el.classList.toggle("up", pct > 0);
+              el.classList.toggle("down", pct < 0);
+            });
+            statusEl.textContent = "● Canlı";
+            updEl.textContent = "Son güncelleme: " + new Date().toLocaleTimeString("tr-TR");
+          } catch (err) {
+            console.warn("Doviz error:", err);
+            statusEl.textContent = "● Veri alınamadı";
+          } finally {
+            busy = false;
+          }
+        }
+
+        load();
+        setInterval(function () { if (!document.hidden) load(); }, 15000);
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
+      })();
 
       // === RADYO (liste: radio-browser.info) ===
       (function () {
